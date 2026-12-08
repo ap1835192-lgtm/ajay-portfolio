@@ -1,808 +1,2788 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Ajay Prajapati | BCA Student & Innovation Secretary</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #0a0a0f;
-            color: #f0f0ff;
-            overflow-x: hidden;
-            transition: background 0.3s, color 0.3s;
-        }
-        /* Video Background - full brightness */
-        #bg-video {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: -2;
-            opacity: 1;
-        }
-        body.light-mode #bg-video {
-            opacity: 1;
-        }
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 30%, #0a0a1a, #03030a);
-            z-index: -3;
-        }
-        body.light-mode {
-            background: #eef2ff;
-            color: #0a0a2a;
-        }
-        body.light-mode .glass-card,
-        body.light-mode .navbar,
-        body.light-mode .project-card,
-        body.light-mode .cert-card {
-            background: rgba(255,255,255,0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(0,0,0,0.1);
-            color: #0a0a2a;
-        }
-        body.light-mode .skill-bar-bg {
-            background: rgba(0,0,0,0.1);
-        }
-        /* Custom Cursor (desktop only) */
-        @media (pointer: fine) {
-            .custom-cursor {
-                width: 28px;
-                height: 28px;
-                border: 2px solid #00f3ff;
-                border-radius: 50%;
-                position: fixed;
-                pointer-events: none;
-                z-index: 9999;
-                transform: translate(-50%,-50%);
-                backdrop-filter: invert(1);
-            }
-            .cursor-dot {
-                width: 6px;
-                height: 6px;
-                background: #ff00ff;
-                border-radius: 50%;
-                position: fixed;
-                pointer-events: none;
-                z-index: 9999;
-                transform: translate(-50%,-50%);
-            }
-        }
-        @media (pointer: coarse) {
-            .custom-cursor, .cursor-dot { display: none; }
-        }
-        /* Navbar with hamburger */
-        .navbar {
-            position: fixed;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 92%;
-            max-width: 1300px;
-            background: rgba(10,10,20,0.7);
-            backdrop-filter: blur(20px);
-            border-radius: 60px;
-            padding: 0.6rem 1.2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border: 1px solid rgba(0,243,255,0.4);
-            flex-wrap: wrap;
-        }
-        .logo {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #00f3ff, #ff00ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .nav-links {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .nav-links a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.85rem;
-            transition: 0.3s;
-        }
-        body.light-mode .nav-links a {
-            color: #0a0a2a;
-        }
-        .hamburger {
-            display: none;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: #00f3ff;
-            background: none;
-            border: none;
-        }
-        @media (max-width: 768px) {
-            .navbar {
-                flex-wrap: wrap;
-                border-radius: 30px;
-                padding: 0.8rem 1rem;
-            }
-            .hamburger {
-                display: block;
-            }
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                text-align: center;
-                background: rgba(10,10,20,0.9);
-                backdrop-filter: blur(20px);
-                border-radius: 30px;
-                margin-top: 0.8rem;
-                padding: 1rem 0;
-                gap: 0.8rem;
-            }
-            .nav-links.active {
-                display: flex;
-            }
-            .container {
-                padding-top: 8rem;
-            }
-            .hero {
-                flex-direction: column;
-                text-align: center;
-            }
-            .hero-buttons {
-                justify-content: center;
-            }
-            .section-title {
-                font-size: 1.8rem;
-            }
-            .glass-card {
-                padding: 1.2rem;
-            }
-            .hero-content h1 {
-                font-size: 2.2rem;
-                word-break: break-word;
-            }
-        }
-        .theme-toggle {
-            background: rgba(255,255,255,0.1);
-            border: none;
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 6rem 1rem 2rem;
-            position: relative;
-            z-index: 2;
-        }
-        .glass-card {
-            background: rgba(20,20,45,0.4);
-            backdrop-filter: blur(12px);
-            border-radius: 32px;
-            padding: 1.5rem;
-            margin-bottom: 1.8rem;
-            border: 1px solid rgba(0,243,255,0.3);
-            transition: all 0.4s;
-        }
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-        .hero-content h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            font-family: 'Orbitron', monospace;
-            background: linear-gradient(135deg, #fff, #00f3ff, #ff00ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            line-height: 1.2;
-        }
-        .typed-container {
-            font-size: 1.4rem;
-            min-height: 70px;
-        }
-        .highlight {
-            color: #ff00ff;
-            text-shadow: 0 0 8px #ff00ff;
-        }
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-        }
-        .btn {
-            padding: 10px 20px;
-            border-radius: 40px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: 0.3s;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-        .btn-primary {
-            background: linear-gradient(45deg, #00f3ff, #ff00ff);
-            color: #0a0a0f;
-        }
-        .btn-outline {
-            border: 2px solid #00f3ff;
-            background: transparent;
-            color: #00f3ff;
-        }
-        .hero-image img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #00f3ff;
-            box-shadow: 0 0 30px rgba(0,243,255,0.6);
-        }
-        @media (max-width: 600px) {
-            .hero-image img {
-                width: 140px;
-                height: 140px;
-            }
-        }
-        .section-title {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            font-family: 'Orbitron', monospace;
-            display: inline-block;
-            position: relative;
-        }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 70%;
-            height: 3px;
-            background: linear-gradient(90deg, #00f3ff, #ff00ff);
-        }
-        .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-bottom: 1.5rem;
-        }
-        .skill-tag {
-            background: rgba(0,243,255,0.15);
-            padding: 0.4rem 1rem;
-            border-radius: 40px;
-            font-size: 0.85rem;
-            border: 1px solid rgba(0,243,255,0.5);
-        }
-        .skill-bar-item {
-            margin-bottom: 1rem;
-        }
-        .skill-bar-item span {
-            display: block;
-            margin-bottom: 0.3rem;
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-        .skill-bar-bg {
-            background: rgba(255,255,255,0.1);
-            border-radius: 20px;
-            height: 8px;
-            overflow: hidden;
-        }
-        .skill-bar-fill {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #00f3ff, #ff00ff);
-            border-radius: 20px;
-            transition: width 1s ease;
-        }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-        .project-card {
-            background: rgba(15,15,35,0.6);
-            backdrop-filter: blur(8px);
-            border-radius: 24px;
-            padding: 1.5rem;
-            transition: 0.4s;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
-        .cert-card {
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(8px);
-            border-radius: 24px;
-            padding: 0.8rem;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.3s;
-            border: 1px solid rgba(0,243,255,0.3);
-        }
-        .cert-card img {
-            width: 100%;
-            height: 140px;
-            object-fit: cover;
-            border-radius: 16px;
-            margin-bottom: 0.6rem;
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
-            backdrop-filter: blur(15px);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            max-width: 90vw;
-            max-height: 90vh;
-            width: auto;
-            background: rgba(10,10,25,0.98);
-            border-radius: 32px;
-            padding: 1rem;
-            text-align: center;
-            border: 2px solid #00f3ff;
-            position: relative;
-            overflow: auto;
-        }
-        .modal-image {
-            max-width: 100%;
-            max-height: 70vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: 20px;
-            margin: 0.5rem auto;
-            display: block;
-        }
-        .close-modal {
-            position: absolute;
-            top: 8px;
-            right: 15px;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: #ff00ff;
-        }
-        .timeline {
-            position: relative;
-            padding-left: 1.5rem;
-        }
-        .timeline-item {
-            position: relative;
-            padding-bottom: 1.2rem;
-            border-left: 2px solid #ff00ff;
-            padding-left: 1.2rem;
-            margin-bottom: 0.8rem;
-        }
-        .contact-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-        .contact-info p {
-            margin: 0.8rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-size: 0.9rem;
-            word-break: break-all;
-        }
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(0,243,255,0.4);
-            border-radius: 20px;
-            color: white;
-            font-family: inherit;
-        }
-        body.light-mode .contact-form input,
-        body.light-mode .contact-form textarea {
-            background: rgba(0,0,0,0.05);
-            color: #0a0a2a;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 1rem;
-            text-align: center;
-        }
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #ff00ff;
-            font-family: 'Orbitron', monospace;
-        }
-        .floating-socials {
-            position: fixed;
-            right: 12px;
-            bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            z-index: 100;
-        }
-        .floating-socials a {
-            width: 42px;
-            height: 42px;
-            background: rgba(0,0,0,0.6);
-            backdrop-filter: blur(8px);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #00f3ff;
-            font-size: 1.3rem;
-            border: 1px solid #00f3ff;
-            text-decoration: none;
-        }
-        .back-to-top {
-            position: fixed;
-            bottom: 20px;
-            left: 12px;
-            width: 42px;
-            height: 42px;
-            background: #ff00ff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            cursor: pointer;
-            opacity: 0;
-            transition: 0.3s;
-            z-index: 100;
-        }
-        .back-to-top.visible { opacity: 1; }
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            border-top: 1px solid rgba(0,243,255,0.3);
-            margin-top: 1.5rem;
-            font-size: 0.8rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="description" content="Ajay Prajapati — BCA Student, Aspiring Front-End Developer, Innovation Enthusiast, Speaker and Student L	eader.">
+<title>Ajay Prajapati — Portfolio 5.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
+:root {
+  --bg: #FAF8F5;
+  --bg-soft: #F3EFE8;
+  --panel: #FFFFFF;
+  --panel-alt: #F6F3EC;
+  --text: #141824;
+  --muted: #586074;
+  --line: rgba(20, 24, 36, 0.11);
+  --line-strong: rgba(20, 24, 36, 0.2);
+  --cobalt: #1D4ED8;
+  --cobalt-soft: rgba(29, 78, 216, 0.08);
+  --cobalt-glow: rgba(29, 78, 216, 0.28);
+  --amber: #D97706;
+  --amber-bright: #F59E0B;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --amber-glow: rgba(245, 158, 11, 0.38);
+  --nav-bg: rgba(250, 248, 245, 0.84);
+  --shadow-sm: 0 10px 30px rgba(20, 24, 36, 0.05);
+  --shadow-md: 0 22px 60px rgba(20, 24, 36, 0.09);
+  --shadow-lg: 0 34px 90px rgba(20, 24, 36, 0.16);
+  --radius: 24px;
+  --max: 1200px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.62;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+img, video { display: block; max-width: 100%; }
+::selection { background: var(--cobalt); color: #FFFFFF; }
+
+/* Scroll Progress & Ambient Background */
+.progress {
+  height: 3.5px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  background: linear-gradient(90deg, var(--cobalt), var(--amber-bright));
+  z-index: 3000;
+  transition: width 0.08s linear;
+}
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(29, 78, 216, 0.055), transparent 36%),
+    radial-gradient(circle at 88% 22%, rgba(217, 119, 6, 0.06), transparent 38%),
+    radial-gradient(circle at 50% 80%, rgba(29, 78, 216, 0.04), transparent 45%);
+}
+
+.container { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+
+.eyebrow {
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--cobalt), var(--amber));
+}
+
+.section { padding: 108px 0; border-top: 1px solid var(--line); position: relative; }
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.section-head h2 {
+  font: 800 clamp(34px, 5vw, 56px)/1.05 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.045em;
+  margin-top: 14px;
+  color: var(--text);
+}
+.section-head h2 span {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  color: var(--cobalt);
+}
+.section-head p {
+  max-width: 410px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+/* Enhanced Floating Glass Header */
+.topbar {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  pointer-events: none;
+}
+.nav {
+  pointer-events: auto;
+  width: min(1180px, calc(100% - 32px));
+  margin: auto;
+  min-height: 68px;
+  padding: 0 22px;
+  border: 1px solid rgba(20, 24, 36, 0.09);
+  border-radius: 20px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 14px 40px rgba(20, 24, 36, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.brand {
+  font: 800 21px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.brand span { color: var(--amber); }
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 7px 11px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+  position: relative;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+}
+.nav-links a.nav-workshop-pill {
+  color: #92400E;
+  background: var(--amber-soft);
+  border: 1px solid rgba(217, 119, 6, 0.22);
+}
+.nav-links a.nav-workshop-pill:hover,
+.nav-links a.nav-workshop-pill.active {
+  background: var(--amber);
+  color: #FFFFFF;
+}
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.availability {
+  font: 500 10.5px 'DM Mono', monospace;
+  color: #1E3A8A;
+  background: rgba(29, 78, 216, 0.07);
+  border: 1px solid rgba(29, 78, 216, 0.16);
+  padding: 7px 12px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.75; }
+}
+.menu-btn {
+  display: none;
+  height: 40px;
+  width: 40px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 12px;
+  cursor: pointer;
+  place-items: center;
+  font-size: 19px;
+}
+
+/* Hero Section + Interactive Pop-Out Profile Picture */
+.hero {
+  min-height: 780px;
+  padding: 158px 0 90px;
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  align-items: center;
+  gap: 48px;
+  position: relative;
+}
+.hero-kicker {
+  margin-bottom: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 99px;
+  box-shadow: var(--shadow-sm);
+}
+.hero h1 {
+  font: 800 clamp(54px, 8.2vw, 102px)/0.94 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.06em;
+  color: var(--text);
+}
+.hero h1 .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--text);
+}
+.hero h1 .accent {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  background: linear-gradient(125deg, var(--cobalt), #2563EB 55%, var(--amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: clamp(16px, 1.7vw, 18.5px);
+  color: var(--muted);
+  max-width: 575px;
+  margin: 28px 0 24px;
+}
+.hero-sub strong { color: var(--text); font-weight: 700; }
+.hero-roles {
+  font: 500 12px 'DM Mono', monospace;
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(29, 78, 216, 0.15);
+  min-height: 36px;
+  transition: opacity 0.25s ease;
+}
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.btn {
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--text);
+  padding: 14px 22px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--cobalt);
+  box-shadow: 0 16px 34px rgba(29, 78, 216, 0.14);
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--cobalt), #1E40AF);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 14px 32px rgba(29, 78, 216, 0.26);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1E40AF, var(--cobalt));
+  box-shadow: 0 20px 42px rgba(29, 78, 216, 0.35);
+}
+.btn-amber {
+  background: linear-gradient(135deg, var(--amber), #B45309);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+.btn-arrow { font-size: 16px; line-height: 1; transition: transform 0.25s ease; }
+.btn:hover .btn-arrow { transform: translate(2px, -2px); }
+
+/* Interactive Profile Card with Pop-Out Glow Effect */
+.hero-side {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 20;
+}
+.profile-stage {
+  position: relative;
+  width: min(100%, 350px);
+  perspective: 1100px;
+}
+.profile-glow-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 34px;
+  background: conic-gradient(from 120deg, var(--cobalt), var(--amber-bright), #3B82F6, var(--amber), var(--cobalt));
+  opacity: 0;
+  filter: blur(18px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.profile-card {
+  position: relative;
+  z-index: 2;
+  border: 1.5px solid rgba(20, 24, 36, 0.1);
+  border-radius: 28px;
+  background: var(--panel);
+  padding: 14px;
+  transform: rotate(1.8deg);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.48s ease, border-color 0.35s ease;
+  cursor: pointer;
+}
+.profile-frame {
+  height: 375px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #E8EEF9, #FDF6E7);
+  position: relative;
+  overflow: visible;
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.profile-frame-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-radius 0.5s ease;
+}
+.profile-frame-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+.profile-stamp {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 4;
+  font: 500 10px 'DM Mono', monospace;
+  color: #141824;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(20, 24, 36, 0.12);
+  padding: 6px 11px;
+  border-radius: 99px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: transform 0.35s ease;
+}
+.profile-hint-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 4;
+  font: 500 10px 'DM Mono', monospace;
+  color: #FFFFFF;
+  background: rgba(20, 24, 36, 0.72);
+  backdrop-filter: blur(8px);
+  padding: 5px 10px;
+  border-radius: 99px;
+  transition: opacity 0.3s ease;
+}
+
+/* Hover / Drag / Active Pop-out State for Profile Picture */
+.profile-stage:hover .profile-glow-ring,
+.profile-stage.popped .profile-glow-ring {
+  opacity: 0.85;
+  transform: scale(1.06);
+}
+.profile-stage:hover .profile-card,
+.profile-stage.popped .profile-card {
+  transform: rotate(0deg) translateY(-6px);
+  border-color: var(--amber-bright);
+  box-shadow: 0 36px 90px rgba(29, 78, 216, 0.24), 0 0 38px rgba(245, 158, 11, 0.32);
+}
+.profile-stage:hover .profile-frame-inner,
+.profile-stage.popped .profile-frame-inner {
+  transform: scale(1.13) translateY(-16px);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgba(20, 24, 36, 0.32), 0 0 0 3px #FFFFFF, 0 0 32px rgba(245, 158, 11, 0.55);
+  z-index: 10;
+}
+.profile-stage:hover .profile-frame-inner img,
+.profile-stage.popped .profile-frame-inner img {
+  transform: scale(1.04);
+  filter: contrast(1.04) saturate(1.08) brightness(1.03);
+}
+.profile-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 6px 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.profile-meta strong { color: var(--text); font-size: 13.5px; font-weight: 700; }
+
+.hero-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 24px;
+  color: var(--muted);
+  font: 500 10.5px 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.scroll-cue { display: flex; align-items: center; gap: 10px; color: var(--cobalt); }
+.scroll-cue span { display: block; width: 42px; height: 1.5px; background: linear-gradient(90deg, var(--cobalt), var(--amber)); }
+
+/* Marquee */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+  background: var(--panel);
+}
+.marquee-track {
+  display: flex;
+  gap: 38px;
+  white-space: nowrap;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  font: 500 11.5px 'DM Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.marquee-track b { color: var(--amber); font-weight: 700; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* About Section: Intro + Frameless Cutout Portrait + Luxury Architectural Info Grid */
+.about-hero-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 54px;
+  align-items: center;
+  margin-bottom: 52px;
+}
+.about-copy {
+  font: 700 clamp(23px, 2.8vw, 33px)/1.36 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.about-copy em {
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+  color: var(--cobalt);
+}
+.about-details {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 20px;
+  max-width: 580px;
+}
+
+/* Frameless Cutout-Style Portrait in Light Theme */
+.cutout-portrait-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 390px;
+  isolation: isolate;
+}
+.cutout-aura {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.13) 0%, rgba(245, 158, 11, 0.11) 48%, transparent 72%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+.cutout-portrait {
+  position: relative;
+  width: min(100%, 340px);
+  height: 400px;
+  border: none;
+  background: transparent;
+  /* Soft cutout mask fading seamlessly into the light ivory background with zero frame */
+  -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 44%, #000 62%, transparent 98%);
+  mask-image: radial-gradient(ellipse 76% 84% at 50% 44%, #000 62%, transparent 98%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cutout-portrait:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+.cutout-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  filter: drop-shadow(0 22px 28px rgba(20, 24, 36, 0.16)) contrast(1.03);
+}
+
+/* Luxury Architectural Info Grid (Education, Campus Role, Based In, etc.) */
+.luxury-dossier {
+  background: var(--panel);
+  border: 1px solid rgba(20, 24, 36, 0.09);
+  border-radius: 26px;
+  padding: 10px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 40px;
+}
+.dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.dossier-tile {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F4 100%);
+  border: 1px solid rgba(20, 24, 36, 0.08);
+  border-radius: 18px;
+  padding: 20px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.dossier-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cobalt), var(--amber));
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+.dossier-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(29, 78, 216, 0.28);
+  box-shadow: 0 14px 30px rgba(20, 24, 36, 0.07);
+}
+.dossier-tile:hover::before { opacity: 1; }
+.dossier-label {
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: block;
+  margin-bottom: 8px;
+}
+.dossier-value {
+  font: 700 14.5px/1.35 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  display: block;
+}
+.dossier-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 4px;
+  display: block;
+}
+
+.focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.focus-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px;
+  min-height: 185px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.focus-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cobalt);
+  box-shadow: var(--shadow-md);
+}
+.focus-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+.focus-card h3 { font: 700 17px 'Plus Jakarta Sans', sans-serif; margin-bottom: 8px; }
+.focus-card p { font-size: 13px; color: var(--muted); }
+
+/* Skills Section */
+.skills-layout { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 60px; }
+.skills-intro { color: var(--muted); font-size: 14.5px; max-width: 360px; }
+.skill-groups { display: grid; gap: 22px; }
+.skill-group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.skill-group h3 {
+  font: 700 15.5px 'Plus Jakarta Sans', sans-serif;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.skill-group h3 span { font: 500 10.5px 'DM Mono', monospace; color: var(--amber); }
+.tags { display: flex; flex-wrap: wrap; gap: 9px; }
+.tag {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 8px 13px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+.tag:hover {
+  background: var(--cobalt);
+  color: #FFFFFF;
+  border-color: var(--cobalt);
+  transform: translateY(-2px);
+}
+.skill-note { margin-top: 22px; color: var(--muted); font-size: 12px; }
+
+/* Separate / Interactive Certificates Showcase Section */
+.cert-launcher-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F1EA 100%);
+  border: 1.5px solid rgba(29, 78, 216, 0.16);
+  border-radius: 26px;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cert-launcher-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.cert-launcher-meta { display: flex; align-items: center; gap: 20px; }
+.cert-count-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--cobalt), #1E3A8A);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.25);
+}
+.cert-count-badge strong { font: 800 22px/1 'Plus Jakarta Sans', sans-serif; }
+.cert-count-badge small { font: 500 9px 'DM Mono', monospace; letter-spacing: 0.1em; opacity: 0.85; margin-top: 3px; }
+.cert-launcher-info h3 { font: 800 22px 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; }
+.cert-launcher-info p { color: var(--muted); font-size: 13.5px; margin-top: 4px; max-width: 560px; }
+
+/* Dedicated Expanded Certificates View on Same Page */
+.cert-showcase-panel {
+  display: none;
+  margin-top: 28px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(20, 24, 36, 0.12);
+  border-radius: 30px;
+  padding: 34px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  animation: panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cert-showcase-panel.open { display: block; }
+@keyframes panelReveal {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cert-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.cert-panel-title h3 { font: 800 26px 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; }
+.cert-panel-title p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.cert-close-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.25s ease;
+  flex: none;
+}
+.cert-close-btn:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+  transform: rotate(90deg);
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.cert-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  position: relative;
+}
+.cert-item:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--amber);
+  box-shadow: 0 26px 54px rgba(29, 78, 216, 0.16), 0 0 0 2px rgba(245, 158, 11, 0.35);
+  z-index: 5;
+}
+
+/* Tailored Certificate Frames */
+.cert-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  padding: 9px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+.cert-frame.frame-gold {
+  background: linear-gradient(135deg, #B45309, #F59E0B, #92400E);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65), 0 8px 20px rgba(180, 83, 9, 0.22);
+}
+.cert-frame.frame-cobalt {
+  background: linear-gradient(135deg, #1E3A8A, #2563EB, #1D4ED8);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), 0 8px 20px rgba(29, 78, 216, 0.22);
+}
+.cert-frame.frame-emerald {
+  background: linear-gradient(135deg, #065F46, #10B981, #047857);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), 0 8px 20px rgba(6, 95, 70, 0.2);
+}
+.cert-frame-mat {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 9px;
+  padding: 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cert-frame-mat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.45s ease;
+}
+.cert-item:hover .cert-frame-mat img { transform: scale(1.05); }
+/* Rotate cert12 which was photographed sideways */
+.cert-img-rotate {
+  transform: rotate(-90deg) scale(1.36);
+  object-fit: contain !important;
+}
+.cert-item:hover .cert-img-rotate {
+  transform: rotate(-90deg) scale(1.42);
+}
+
+.cert-zoom-chip {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(20, 24, 36, 0.82);
+  color: #FFFFFF;
+  font: 500 10px 'DM Mono', monospace;
+  padding: 5px 9px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 0.25s ease;
+}
+.cert-item:hover .cert-zoom-chip { opacity: 1; transform: translateY(0); }
+
+.cert-body { padding: 14px 4px 4px; flex: 1; display: flex; flex-direction: column; }
+.cert-issuer-tag {
+  font: 500 10px 'DM Mono', monospace;
+  color: var(--cobalt);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 5px;
+}
+.cert-body h4 {
+  font: 700 15px/1.3 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.cert-body p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.cert-date-row {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 10.5px 'DM Mono', monospace;
+  color: var(--amber);
+}
+
+/* ==========================================================================
+   DEDICATED WORKSHOP SECTION (DISTINCT DARK-GOLD THEME + FULL BANNER BG)
+   ========================================================================== */
+.workshop-section {
+  position: relative;
+  padding: 112px 0;
+  color: #F8FAFC;
+  background-color: #090D16;
+  background-image:
+    linear-gradient(135deg, rgba(8, 12, 24, 0.91) 0%, rgba(12, 19, 36, 0.84) 50%, rgba(9, 13, 22, 0.93) 100%),
+    url('horizontal banner.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  border-top: 3px solid #F59E0B;
+  border-bottom: 3px solid #F59E0B;
+  overflow: hidden;
+}
+.workshop-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 78% 24%, rgba(245, 158, 11, 0.16), transparent 44%),
+              radial-gradient(circle at 18% 76%, rgba(56, 189, 248, 0.14), transparent 46%);
+  pointer-events: none;
+}
+.workshop-section .eyebrow { color: #FBBF24; }
+.workshop-section .eyebrow::before { background: linear-gradient(90deg, #FBBF24, #38BDF8); }
+.workshop-section .section-head h2 { color: #FFFFFF; }
+.workshop-section .section-head h2 span { color: #FBBF24; }
+.workshop-section .section-head p { color: #CBD5E1; }
+
+.workshop-stage-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left Column: Workshop Story, Vertical Poster & Stats */
+.workshop-info-card {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 26px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+.workshop-top-split {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.workshop-poster-thumb {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+.workshop-poster-thumb:hover { transform: scale(1.04) rotate(-1deg); }
+.workshop-poster-thumb img { width: 100%; height: auto; }
+.workshop-badge-pill {
+  display: inline-block;
+  font: 500 10.5px 'DM Mono', monospace;
+  color: #090D16;
+  background: linear-gradient(90deg, #FBBF24, #F59E0B);
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.workshop-info-card h3 {
+  font: 800 24px/1.2 'Plus Jakarta Sans', sans-serif;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+.workshop-info-card p {
+  font-size: 13.5px;
+  color: #CBD5E1;
+  line-height: 1.65;
+}
+.workshop-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.w-metric {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 13px;
+}
+.w-metric strong {
+  display: block;
+  font: 800 17px 'Plus Jakarta Sans', sans-serif;
+  color: #FBBF24;
+}
+.w-metric span {
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+/* Right Column: Auto-Restarting Vertical Reel Video Showcase */
+.workshop-video-card {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: 26px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+.video-shell {
+  position: relative;
+  width: min(100%, 310px);
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(251, 191, 36, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  background: #000000;
+}
+.video-shell video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-status-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+}
+.live-badge {
+  background: rgba(9, 13, 22, 0.78);
+  backdrop-filter: blur(8px);
+  color: #FBBF24;
+  font: 500 10px 'DM Mono', monospace;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.live-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #EF4444;
+  animation: pulseDot 1.4s infinite;
+}
+.sound-toggle-btn {
+  background: rgba(9, 13, 22, 0.82);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 99px;
+  padding: 5px 11px;
+  font: 500 10.5px 'DM Mono', monospace;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.sound-toggle-btn:hover { background: #F59E0B; color: #090D16; }
+.video-caption-note {
+  margin-top: 14px;
+  font: 500 11px 'DM Mono', monospace;
+  color: #94A3B8;
+  text-align: center;
+}
+
+/* Workshop Moments Photo Strip */
+.workshop-gallery-wrap {
+  margin-top: 44px;
+  position: relative;
+  z-index: 2;
+}
+.workshop-gallery-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.workshop-gallery-head h4 {
+  font: 700 18px 'Plus Jakarta Sans', sans-serif;
+  color: #FFFFFF;
+}
+.workshop-gallery-head span {
+  font: 500 11px 'DM Mono', monospace;
+  color: #FBBF24;
+}
+.workshop-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.w-photo-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  background: #0F172A;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.w-photo-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  border-color: #FBBF24;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
+  z-index: 4;
+}
+.w-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.w-photo-card:hover img { transform: scale(1.07); }
+.w-photo-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 22px 11px 9px;
+  background: linear-gradient(to top, rgba(9, 13, 22, 0.92), transparent);
+  font-size: 11px;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+/* ==========================================================================
+   PROJECT IDEAS SECTION (HOVER/CLICK HIGHLIGHT + ENLARGED VIEW)
+   ========================================================================== */
+.project-toolbar { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 26px; }
+.filter-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--muted);
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+}
+
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.project-card {
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  padding: 28px;
+  min-height: 295px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.project-card::before {
+  content: attr(data-index);
+  position: absolute;
+  right: 22px;
+  top: 10px;
+  font: 800 68px 'Plus Jakarta Sans', sans-serif;
+  color: rgba(29, 78, 216, 0.06);
+  letter-spacing: -0.06em;
+  pointer-events: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-7px) scale(1.012);
+  border-color: var(--cobalt);
+  box-shadow: 0 28px 65px rgba(29, 78, 216, 0.15), 0 0 0 2px rgba(29, 78, 216, 0.14);
+}
+.project-card:hover::before {
+  color: rgba(217, 119, 6, 0.13);
+  transform: scale(1.06);
+}
+.project-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+.project-type { font: 500 10.5px 'DM Mono', monospace; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.1em; }
+.project-symbol {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--amber-soft);
+  display: grid;
+  place-items: center;
+  color: var(--amber);
+  font-size: 18px;
+  font-weight: 700;
+}
+.project-card h3 {
+  font: 800 24px/1.2 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.035em;
+  margin: 24px 0 10px;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+.project-card p { font-size: 13.5px; color: var(--muted); max-width: 480px; }
+.project-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.status {
+  font: 500 10.5px 'DM Mono', monospace;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 6px 11px;
+  border-radius: 99px;
+}
+.details-btn {
+  border: 0;
+  background: none;
+  color: var(--cobalt);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   JOURNEY SECTION (SPLIT TWO-SIDED DESIGN)
+   ========================================================================== */
+.journey-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.journey-col-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+.timeline { border-left: 2px solid rgba(29, 78, 216, 0.22); margin-left: 8px; }
+.timeline-item { padding: 0 0 32px 26px; position: relative; }
+.timeline-item:last-child { padding-bottom: 4px; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  left: -6.5px;
+  top: 5px;
+  box-shadow: 0 0 0 5px var(--panel), 0 0 0 7px rgba(29, 78, 216, 0.2);
+}
+.timeline-date { font: 500 10.5px 'DM Mono', monospace; color: var(--amber); letter-spacing: 0.1em; }
+.timeline-item h3 { font: 700 18.5px 'Plus Jakarta Sans', sans-serif; margin: 6px 0 4px; }
+.timeline-item p { font-size: 13.5px; color: var(--muted); }
+.timeline-item .sub { font-size: 12px; color: var(--cobalt); font-weight: 600; margin-top: 6px; }
+
+.achievement-list { display: grid; gap: 14px; }
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: linear-gradient(135deg, #FFFFFF, #FAF8F4);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.achievement:hover {
+  transform: translateX(6px);
+  border-color: var(--amber);
+  box-shadow: var(--shadow-sm);
+}
+.achievement-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--amber-soft);
+  border-radius: 13px;
+  color: var(--amber);
+  font-size: 18px;
+  font-weight: 700;
+}
+.achievement strong { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
+.achievement small { color: var(--muted); font-size: 12px; }
+
+/* What's Next Card */
+.now-card {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 60%, #2563EB 100%);
+  color: #FFFFFF;
+  border-radius: 28px;
+  padding: 40px;
+  box-shadow: 0 28px 70px rgba(29, 78, 216, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.now-card::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 70%);
+  right: -60px;
+  top: -80px;
+  pointer-events: none;
+}
+.now-card .eyebrow { color: #FDE68A; }
+.now-card .eyebrow::before { background: #FDE68A; }
+.now-card h3 {
+  font: 800 clamp(30px, 4vw, 44px)/1.08 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.04em;
+  margin: 20px 0 16px;
+}
+.now-card p { font-size: 14.5px; max-width: 540px; color: rgba(255, 255, 255, 0.88); }
+.now-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+.now-pills span {
+  font: 500 10.5px 'DM Mono', monospace;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 8px 13px;
+  border-radius: 99px;
+}
+
+/* Contact Section */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.contact-title {
+  font: 800 clamp(40px, 5.5vw, 68px)/1.0 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.05em;
+  margin: 18px 0;
+}
+.contact-title span { color: var(--cobalt); font-family: 'Fraunces', serif; font-style: italic; }
+.contact-copy { color: var(--muted); font-size: 14.5px; max-width: 430px; }
+.contact-links { display: grid; gap: 10px; margin-top: 30px; }
+.contact-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 13px;
+  transition: all 0.22s ease;
+}
+.contact-link:hover { border-color: var(--cobalt); transform: translateX(4px); }
+.contact-link span:first-child { color: var(--muted); }
+.contact-link b { font-weight: 700; color: var(--text); }
+.contact-form {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-md);
+}
+.contact-form label {
+  display: block;
+  font: 500 10.5px 'DM Mono', monospace;
+  color: var(--muted);
+  margin: 0 0 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13.5px 'Plus Jakarta Sans', sans-serif;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px var(--cobalt-soft);
+}
+.contact-form button { width: 100%; justify-content: center; }
+.form-hint { font-size: 11px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+/* Footer (Preserved Structure) */
+footer { padding: 28px 0 38px; border-top: 1px solid var(--line); background: var(--panel); }
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font: 500 10.5px 'DM Mono', monospace;
+}
+.footer-links { display: flex; gap: 20px; }
+.footer-links a:hover { color: var(--cobalt); }
+
+.back-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cobalt);
+  color: #FFFFFF;
+  border: 0;
+  cursor: pointer;
+  z-index: 900;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.25s;
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.3);
+}
+.back-top.show { opacity: 1; transform: translateY(0); }
+
+/* Enlarged Lightbox Modals (Certificates, Projects, Workshop Photos, Profile) */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 32, 0.78);
+  backdrop-filter: blur(12px);
+  z-index: 2500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.open { display: flex; animation: fadeInModal 0.25s ease; }
+@keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+.modal-box {
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 26px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.45);
+}
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+.modal-close:hover { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
+.modal-media {
+  width: 100%;
+  max-height: 56vh;
+  background: var(--bg-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+}
+.modal-media img {
+  max-width: 100%;
+  max-height: 56vh;
+  object-fit: contain;
+}
+.modal-media img.modal-rotate {
+  transform: rotate(-90deg);
+  max-height: 44vh;
+}
+.modal-box .project-type { margin-bottom: 8px; display: block; }
+.modal-box h3 { font: 800 26px/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; margin-bottom: 10px; padding-right: 44px; }
+.modal-box p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.modal-detail-extra {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text);
+}
+.modal-box .tags { margin-top: 18px; }
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Responsive Breakpoints */
+@media (max-width: 980px) {
+  .dossier-grid { grid-template-columns: repeat(2, 1fr); }
+  .certs-grid { grid-template-columns: repeat(2, 1fr); }
+  .workshop-stage-grid { grid-template-columns: 1fr; }
+  .workshop-photos-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding-top: 134px; min-height: auto; }
+  .about-hero-split { grid-template-columns: 1fr; gap: 32px; }
+  .skills-layout, .contact-grid, .journey-split { grid-template-columns: 1fr; gap: 32px; }
+  .focus-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .container { width: min(100% - 32px, var(--max)); }
+  .menu-btn { display: grid; }
+  .availability { display: none; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 10px;
+    right: 10px;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    box-shadow: var(--shadow-lg);
+  }
+  .nav-links.open { display: flex; }
+  .projects-grid, .certs-grid, .focus-grid, .dossier-grid { grid-template-columns: 1fr; }
+  .workshop-top-split { grid-template-columns: 1fr; }
+  .workshop-poster-thumb { max-width: 180px; }
+  .workshop-photos-grid { grid-template-columns: repeat(2, 1fr); }
+  .cert-launcher-card { flex-direction: column; align-items: flex-start; padding: 24px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+
+/* ================================================================
+   PORTFOLIO 6.0 — VISUAL REFINEMENT LAYER
+   Original sections, text, assets, cards, links and interactions kept.
+   ================================================================ */
+:root {
+  color-scheme: light;
+  --bg:#F6F7FB; --bg-soft:#ECEFF6; --panel:#FFFFFF; --panel-alt:#F1F3F9;
+  --text:#171B2B; --muted:#626B80; --line:rgba(23,27,43,.10); --line-strong:rgba(23,27,43,.19);
+  --cobalt:#6257D9; --cobalt-soft:rgba(98,87,217,.09); --cobalt-glow:rgba(98,87,217,.25);
+  --amber:#B88A45; --amber-bright:#D7AC68; --amber-soft:rgba(184,138,69,.12); --amber-glow:rgba(215,172,104,.28);
+  --nav-bg:rgba(248,249,253,.86);
+  --shadow-sm:0 10px 30px rgba(26,31,57,.045); --shadow-md:0 24px 65px rgba(26,31,57,.085); --shadow-lg:0 38px 100px rgba(26,31,57,.15);
+}
+body{background:var(--bg);transition:background .35s ease,color .35s ease}
+.ambient-bg{background:radial-gradient(circle at 10% 12%,rgba(98,87,217,.075),transparent 34%),radial-gradient(circle at 90% 20%,rgba(215,172,104,.085),transparent 36%),radial-gradient(circle at 50% 85%,rgba(77,183,168,.045),transparent 42%)}
+.nav{border-color:var(--line);box-shadow:0 16px 44px rgba(25,31,60,.075),inset 0 1px 0 rgba(255,255,255,.85)}
+.brand{letter-spacing:-.075em}.nav-links{gap:clamp(8px,1.3vw,20px)}
+.nav-links a{font-size:12px;padding:8px 10px}
+.availability{white-space:nowrap}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--panel);color:var(--text);font:600 11px 'DM Mono',monospace;cursor:pointer;transition:transform .25s,border-color .25s,background .25s;white-space:nowrap}
+.theme-toggle:hover{transform:translateY(-2px);border-color:var(--cobalt);background:var(--cobalt-soft)}
+.theme-icon{font-size:16px;line-height:1}
+.hero{min-height:760px;gap:60px}
+.hero h1{letter-spacing:-.075em}
+.hero-kicker{box-shadow:0 10px 30px rgba(26,31,57,.055)}
+.profile-card{border-radius:32px;padding:12px;box-shadow:0 28px 70px rgba(30,35,70,.12);border-color:rgba(98,87,217,.15)}
+.profile-frame{border-radius:24px;background:linear-gradient(145deg,#e5e3ff,#f6e9d5 55%,#dff3ed)}
+.profile-frame-inner{border-radius:22px}
+.profile-stamp{color:#28243f;border-color:rgba(255,255,255,.75)}
+.profile-hint-badge{display:none}
+.profile-stage:hover .profile-frame-inner,.profile-stage.popped .profile-frame-inner{box-shadow:0 30px 70px rgba(20,24,36,.25),0 0 0 3px var(--panel),0 0 34px var(--amber-glow)}
+.section{padding:116px 0}
+.section-head{margin-bottom:54px}
+.section-head h2{letter-spacing:-.065em}
+.focus-card,.skill-group,.project-card,.cert-item,.luxury-dossier{box-shadow:var(--shadow-sm)}
+.focus-card,.project-card,.skill-group,.cert-item{border-radius:24px}
+.cert-launcher-card{background:linear-gradient(125deg,var(--panel),var(--panel-alt) 65%,var(--amber-soft));border-color:rgba(98,87,217,.18)}
+.cert-showcase-panel{background:var(--panel);border-color:var(--line)}
+.cert-item{background:var(--bg)}
+.dossier-tile{background:linear-gradient(160deg,var(--panel),var(--panel-alt))}
+.contact-form input,.contact-form textarea{background:var(--bg);color:var(--text);border-color:var(--line-strong)}
+footer{background:var(--panel)}
+
+/* Workshop: signature editorial event feature — original media and copy untouched */
+.workshop-section{
+  padding:clamp(76px,8vw,118px) 0;
+  background-color:#111629;
+  background-image:linear-gradient(115deg,rgba(12,16,33,.96) 0%,rgba(19,25,48,.91) 48%,rgba(16,23,39,.94) 100%),url('horizontal banner.png');
+  background-size:cover;background-position:center;background-attachment:scroll;
+  border-top:1px solid rgba(215,172,104,.75);border-bottom:1px solid rgba(215,172,104,.75);
+}
+.workshop-section::before{background:radial-gradient(ellipse at 8% 12%,rgba(98,87,217,.25),transparent 42%),radial-gradient(ellipse at 90% 65%,rgba(215,172,104,.18),transparent 40%),linear-gradient(90deg,transparent 49.9%,rgba(255,255,255,.035) 50%,transparent 50.1%);}
+.workshop-section .section-head{align-items:end;margin-bottom:46px}
+.workshop-section .section-head h2{font-size:clamp(42px,6vw,70px);letter-spacing:-.07em}
+.workshop-section .section-head h2 span{font-family:'Fraunces',serif;font-style:italic;color:#E7C58F}
+.workshop-section .section-head p{max-width:470px;font-size:14px;line-height:1.8;color:#D2D7E5}
+.workshop-stage-grid{grid-template-columns:minmax(0,1.08fr) minmax(280px,.72fr);gap:clamp(18px,3vw,34px);align-items:stretch}
+.workshop-info-card{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,3vw,36px);border-radius:30px;border:1px solid rgba(231,197,143,.28);background:linear-gradient(145deg,rgba(31,39,68,.92),rgba(17,23,43,.91));box-shadow:0 30px 85px rgba(0,0,0,.35)}
+.workshop-info-card::before{content:'19 / 08 / 2026';position:absolute;right:22px;top:18px;color:rgba(231,197,143,.12);font:500 clamp(18px,2.8vw,34px) 'DM Mono',monospace;letter-spacing:-.06em;z-index:-1}
+.workshop-top-split{grid-template-columns:minmax(125px,185px) minmax(0,1fr);gap:clamp(18px,2.5vw,30px);align-items:start}
+.workshop-poster-thumb{border:1px solid rgba(231,197,143,.7);border-radius:18px;padding:6px;background:linear-gradient(145deg,#e7c58f,#987344);box-shadow:0 18px 42px rgba(0,0,0,.34)}
+.workshop-poster-thumb img{border-radius:12px}
+.workshop-badge-pill{background:rgba(231,197,143,.14);border:1px solid rgba(231,197,143,.35);color:#F0D8B0;font-size:10px;letter-spacing:.08em;padding:7px 11px}
+.workshop-info-card h3{font-size:clamp(21px,2.2vw,29px);line-height:1.18;letter-spacing:-.045em;margin:4px 0 14px}
+.workshop-info-card p{font-size:13px;line-height:1.85;color:#D2D7E5}
+.workshop-metrics{gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(231,197,143,.22)}
+.w-metric{padding:16px 14px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1)}
+.w-metric strong{font-size:clamp(15px,1.5vw,20px);color:#E7C58F}
+.w-metric span{display:block;margin-top:4px;color:#B9C0D1;font-size:10px;line-height:1.5}
+.workshop-video-card{border-radius:30px;padding:18px;background:linear-gradient(150deg,rgba(35,43,71,.94),rgba(15,21,39,.96));border:1px solid rgba(231,197,143,.28);box-shadow:0 30px 85px rgba(0,0,0,.38)}
+.video-shell{width:min(100%,330px);border:5px solid rgba(231,197,143,.72);border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.15)}
+.live-badge{color:#F0D8B0;border-color:rgba(231,197,143,.4)}
+.sound-toggle-btn{border-color:rgba(231,197,143,.35)}
+.sound-toggle-btn:hover{background:#E7C58F;color:#171B2B}
+.video-caption-note{color:#BBC3D4}
+.workshop-gallery-wrap{margin-top:54px;padding:24px;border:1px solid rgba(231,197,143,.22);border-radius:26px;background:rgba(10,15,29,.48);backdrop-filter:blur(12px)}
+.workshop-gallery-head{margin-bottom:22px;align-items:end}
+.workshop-gallery-head h4{font-size:clamp(17px,2vw,22px);letter-spacing:-.03em}
+.workshop-gallery-head span{font-size:9px;letter-spacing:.12em}
+.workshop-photos-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.w-photo-card{border-radius:15px;border:1px solid rgba(231,197,143,.24);aspect-ratio:1.18;background:#111629}
+.w-photo-card:hover{border-color:#E7C58F;box-shadow:0 18px 38px rgba(0,0,0,.4)}
+.w-photo-overlay{font-size:10px;padding:26px 12px 10px}
+
+/* Dark mode — every original section follows the same theme tokens */
+html[data-theme="dark"]{color-scheme:dark;--bg:#0D1020;--bg-soft:#14192B;--panel:#171D31;--panel-alt:#1D2540;--text:#F1F3FA;--muted:#A7B0C5;--line:rgba(226,231,245,.10);--line-strong:rgba(226,231,245,.2);--cobalt:#A69CFF;--cobalt-soft:rgba(166,156,255,.12);--cobalt-glow:rgba(166,156,255,.24);--amber:#E2B977;--amber-bright:#F0CC91;--amber-soft:rgba(226,185,119,.13);--amber-glow:rgba(240,204,145,.25);--nav-bg:rgba(17,22,39,.88);--shadow-sm:0 10px 30px rgba(0,0,0,.16);--shadow-md:0 24px 65px rgba(0,0,0,.24);--shadow-lg:0 38px 100px rgba(0,0,0,.36)}
+html[data-theme="dark"] body{background:var(--bg);color:var(--text)}
+html[data-theme="dark"] .ambient-bg{background:radial-gradient(circle at 10% 12%,rgba(111,98,220,.13),transparent 34%),radial-gradient(circle at 90% 20%,rgba(215,172,104,.07),transparent 36%)}
+html[data-theme="dark"] .nav{border-color:var(--line);box-shadow:0 16px 44px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.035)}
+html[data-theme="dark"] .availability{color:#C7D2FE;background:rgba(99,102,241,.13);border-color:rgba(166,156,255,.22)}
+html[data-theme="dark"] .hero h1 .outline{-webkit-text-stroke-color:var(--text)}
+html[data-theme="dark"] .profile-card{background:#1A2035;border-color:rgba(166,156,255,.24)}
+html[data-theme="dark"] .profile-stamp{background:rgba(20,25,43,.9);color:#F1F3FA;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .profile-frame{background:linear-gradient(145deg,#302c58,#493b32 55%,#1d4545)}
+html[data-theme="dark"] .dossier-tile{background:linear-gradient(160deg,#1A2035,#202944)}
+html[data-theme="dark"] .cert-launcher-card{background:linear-gradient(125deg,#171D31,#202944 65%,rgba(184,138,69,.12))}
+html[data-theme="dark"] .cert-showcase-panel{background:var(--panel);border-color:var(--line)}
+html[data-theme="dark"] .cert-item{background:#11172A}
+html[data-theme="dark"] .cert-frame-mat{background:#F8F8F8}
+html[data-theme="dark"] .tag{background:#202944;border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .tag:hover{background:var(--cobalt);color:#15152A}
+html[data-theme="dark"] .filter-btn{background:var(--panel);color:var(--muted);border-color:var(--line-strong)}
+html[data-theme="dark"] .contact-form input,html[data-theme="dark"] .contact-form textarea{background:#11172A;color:var(--text);border-color:var(--line-strong)}
+html[data-theme="dark"] .modal-box{background:var(--panel);color:var(--text)}
+html[data-theme="dark"] .modal-close,html[data-theme="dark"] .cert-close-btn{background:var(--panel-alt);color:var(--text);border-color:var(--line)}
+html[data-theme="dark"] footer{background:#101528}
+html[data-theme="dark"] .theme-toggle{background:#242B45;color:#F1F3FA;border-color:rgba(255,255,255,.15)}
+html[data-theme="dark"] .workshop-section{background-color:#090D18}
+
+/* Tablet and phone refinements */
+@media(max-width:980px){
+ .nav{padding:0 16px}.nav-links{gap:4px}.nav-links a{padding:7px 8px;font-size:11px}
+ .availability{font-size:9px;padding:7px 9px}
+ .workshop-stage-grid{grid-template-columns:1fr .78fr;gap:18px}
+ .workshop-top-split{grid-template-columns:130px 1fr;gap:18px}
+ .workshop-photos-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:820px){
+ .theme-toggle{width:40px;padding:0}.theme-label{display:none}
+ .nav-actions{gap:8px}.availability{display:none}
+ .hero{min-height:auto;padding-top:145px;padding-bottom:76px}
+ .workshop-stage-grid{grid-template-columns:1fr  .72fr}
+ .workshop-top-split{grid-template-columns:115px 1fr}
+ .workshop-info-card{padding:22px}
+ .w-metric{padding:12px 10px}
+}
+@media(max-width:680px){
+ .container{width:calc(100% - 34px)}.section{padding:76px 0}
+ .topbar{top:9px}.nav{width:calc(100% - 20px);min-height:58px;padding:0 12px;border-radius:16px}
+ .nav-links{top:calc(100% + 10px);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-md);border-radius:16px;padding:12px}
+ .nav-links a{font-size:13px;padding:11px 12px}
+ .brand{font-size:19px}.theme-toggle{height:38px;width:38px;min-height:38px;border-radius:11px}
+ .hero{padding-top:120px;grid-template-columns:1fr;gap:26px;text-align:center}
+ .hero-main{order:2}.hero-side{order:1}.hero-sub{margin-left:auto;margin-right:auto}
+ .hero-buttons{justify-content:center}.profile-stage{width:min(300px,82vw)}.profile-frame{height:340px}
+ .hero-foot{flex-wrap:wrap;justify-content:center;gap:14px;text-align:center}
+ .section-head{display:block;margin-bottom:32px}.section-head p{margin-top:14px}
+ .about-hero-split,.skills-layout{grid-template-columns:1fr;gap:30px}
+ .cutout-portrait-wrap{min-height:320px}.cutout-portrait{height:330px}
+ .dossier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .focus-grid{grid-template-columns:1fr}
+ .cert-launcher-card{padding:22px;align-items:flex-start;flex-direction:column}
+ .cert-showcase-panel{padding:20px}.certs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .workshop-section{padding:78px 0;background-attachment:scroll}
+ .workshop-section .section-head{display:block;margin-bottom:30px}
+ .workshop-stage-grid{grid-template-columns:1fr;gap:18px}
+ .workshop-top-split{grid-template-columns:minmax(105px, .42fr) 1fr;gap:15px}
+ .workshop-info-card{padding:20px;border-radius:23px}
+ .workshop-info-card h3{font-size:21px}
+ .workshop-info-card p{font-size:12.5px}
+ .workshop-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .w-metric{padding:11px 8px}.w-metric strong{font-size:14px}.w-metric span{font-size:9px}
+ .workshop-video-card{padding:16px;border-radius:23px}
+ .video-shell{width:min(78%,300px)}
+ .workshop-gallery-wrap{padding:16px;margin-top:28px}
+ .workshop-gallery-head{display:block}.workshop-gallery-head span{display:block;margin-top:7px}
+ .workshop-photos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .w-photo-card{aspect-ratio:1.15}
+ .contact-grid{grid-template-columns:1fr;gap:32px}
+ .footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:390px){
+ .container{width:calc(100% - 26px)}.hero h1{font-size:clamp(48px,14vw,62px)}
+ .dossier-grid{grid-template-columns:1fr 1fr}.dossier-tile{padding:15px 12px}
+ .workshop-top-split{grid-template-columns:1fr}.workshop-poster-thumb{width:min(190px,70%);margin:auto}
+ .workshop-metrics{grid-template-columns:1fr}.w-metric{display:flex;justify-content:space-between;align-items:center;gap:8px}
+ .certs-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body>
-    <video autoplay loop muted playsinline id="bg-video">
-        <source src="backgroundvideo.mp4" type="video/mp4">
-    </video>
+<div class="progress" id="progress"></div>
+<div class="ambient-bg"></div>
 
-    <div class="custom-cursor"></div>
-    <div class="cursor-dot"></div>
-    
-    <div class="floating-socials">
-        <a href="https://wa.me/916357008640" target="_blank"><i class="fab fa-whatsapp"></i></a>
-        <a href="https://www.instagram.com/a._p._369_/" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="mailto:ap1835192@gmail.com"><i class="fas fa-envelope"></i></a>
+<!-- Enhanced Floating Glass Header -->
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#home">AJAY<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates" id="navCertLink">Certificates</a>
+      <a href="#workshop" class="nav-workshop-pill">Workshop</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
     </div>
-    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
-    
-    <nav class="navbar">
-        <div class="logo">AJAY ✦</div>
-        <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
-        <div class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#certificates">Achievements</a>
-            <a href="#contact">Contact</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span class="theme-icon">☾</span><span class="theme-label">Dark</span></button>
+      <span class="availability"><i class="dot"></i> OPEN TO OPPORTUNITIES</span>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero Section with Interactive Pop-Out Profile Image -->
+  <section class="container hero" id="home">
+    <div class="hero-main">
+      <div class="eyebrow hero-kicker">BCA STUDENT · INNOVATION CLUB SECRETARY · SPEAKER</div>
+      <h1>Building<br><span class="outline">ideas into</span><br><span class="accent">impact.</span></h1>
+      <p class="hero-sub">I'm <strong>Ajay Prajapati</strong> — an aspiring front-end developer, workshop facilitator, and student leader bringing together technology, creativity, and people to turn ideas into meaningful real-world experiences.</p>
+      <div class="hero-roles"><span id="typedRole">FRONT-END DEVELOPMENT</span><span>&nbsp;_</span></div>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#projects">Explore my work <span class="btn-arrow">↗</span></a>
+        <a class="btn" href="#workshop">Watch my workshop <span class="btn-arrow">▶</span></a>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="profile-stage" id="profileStage" title="Hover or click to pop out portrait">
+        <div class="profile-glow-ring"></div>
+        <div class="profile-card">
+          <div class="profile-frame">
+            <span class="profile-stamp">Ajay Prajapati</span>
+            <span class="profile-hint-badge">Hover or Click ↗</span>
+            <div class="profile-frame-inner">
+              <img src="profile.jpg" alt="Ajay Prajapati holding Charutar Vidyamandal Appreciation Certificate">
+            </div>
+          </div>
+          <div class="profile-meta">
+            <strong>Ajay Prajapati</strong>
+            <span>ANAND, INDIA ↗</span>
+          </div>
         </div>
-        <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
-    </nav>
-    
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span>DESIGNING · DEVELOPING · LEADING · INSPIRING</span>
+      <span class="scroll-cue">SCROLL TO EXPLORE <span></span> ↓</span>
+    </div>
+  </section>
+
+  <!-- Continuous Marquee -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>FRONT-END DEVELOPMENT <b>✦</b></span>
+      <span>INNOVATION &amp; ENTREPRENEURSHIP <b>✦</b></span>
+      <span>WORKSHOP FACILITATION <b>✦</b></span>
+      <span>CAMPUS LEADERSHIP <b>✦</b></span>
+      <span>CREATIVE PROBLEM SOLVING <b>✦</b></span>
+      <span>FRONT-END DEVELOPMENT <b>✦</b></span>
+      <span>INNOVATION &amp; ENTREPRENEURSHIP <b>✦</b></span>
+      <span>WORKSHOP FACILITATION <b>✦</b></span>
+      <span>CAMPUS LEADERSHIP <b>✦</b></span>
+      <span>CREATIVE PROBLEM SOLVING <b>✦</b></span>
+    </div>
+  </div>
+
+  <!-- 01 / About Me Section (Frameless Cutout Portrait + Luxury Dossier Grid) -->
+  <section class="section" id="about">
     <div class="container">
-        <section id="home" class="hero" data-aos="fade-up">
-            <div class="hero-content">
-                <h1>Ajay Prajapati</h1>
-                <div class="typed-container" id="typed"></div>
-                <p>BCA Student | Innovation Club Secretary | Event Strategist | Public Speaker</p>
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
-                    <a href="#projects" class="btn btn-outline"><i class="fas fa-code"></i> View Work</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="profile.jpg" alt="Ajay Prajapati" onerror="this.src='https://randomuser.me/api/portraits/men/32.jpg'">
-            </div>
-        </section>
-        
-        <section id="about" class="glass-card" data-aos="fade-up">
-            <h2 class="section-title">About Me</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:1.5rem">
-                <div style="flex:2">
-                    <p><strong>Ajay Prajapati</strong> — BCA student at V.P. & R.P.T.P. Science College (CVM), Anand. 3rd year, Innovation Club Secretary. Passionate about leadership, web dev, and event management.</p>
-                    <div class="skills-grid" style="margin-top:1rem">
-                        <span class="skill-tag">Public Speaking</span>
-                        <span class="skill-tag">Leadership</span>
-                        <span class="skill-tag">Team Management</span>
-                        <span class="skill-tag">Web Design</span>
-                    </div>
-                </div>
-                <div style="flex:1; background:rgba(0,243,255,0.1); border-radius:24px; padding:1rem">
-                    <h3>Quick Info</h3>
-                    <p>📍 Anand, Gujarat</p>
-                    <p>🎓 V.P. & R.P.T.P. Science College</p>
-                    <p>💻 BCA 3rd Year (5th Sem)</p>
-                    <p>🗣️ Gujarati, Hindi, English</p>
-                </div>
-            </div>
-        </section>
-        
-        <div class="glass-card" data-aos="fade-up">
-            <div class="stats-grid">
-                <div><div class="stat-number" id="expCounter">0</div><p>Years Leadership</p></div>
-                <div><div class="stat-number" id="certCounter">0</div><p>Certificates</p></div>
-                <div><div class="stat-number" id="eventCounter">0</div><p>Events Org.</p></div>
-                <div><div class="stat-number" id="workCounter">0</div><p>Workshops</p></div>
-            </div>
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">01 / THE PERSON BEHIND THE WORK</div>
+          <h2>A little about<br>what <span>drives me.</span></h2>
         </div>
-        
-        <section id="skills" data-aos="fade-up">
-            <h2 class="section-title">Technical & Soft Skills</h2>
-            <div class="glass-card">
-                <div class="skills-grid">
-                    <span class="skill-tag">HTML/CSS</span><span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">Teamwork</span><span class="skill-tag">Communication</span>
-                    <span class="skill-tag">Problem Solving</span><span class="skill-tag">Leadership</span>
-                </div>
-                <div class="skill-bar-item"><span>Leadership & Management</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92"></div></div></div>
-                <div class="skill-bar-item"><span>Public Speaking</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div></div>
-                <div class="skill-bar-item"><span>Web Development</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="75"></div></div></div>
-            </div>
-        </section>
-        
-        <section id="projects" data-aos="fade-up">
-            <h2 class="section-title">Featured Work</h2>
-            <div class="projects-grid">
-                <div class="project-card"><i class="fas fa-calendar-alt" style="font-size:2rem; color:#00f3ff;"></i><h3>Innovation Summit 2K25</h3><p>Led team of 30+ volunteers for inter-college tech fest.</p></div>
-                <div class="project-card"><i class="fas fa-code" style="font-size:2rem; color:#00f3ff;"></i></div>
-                <div class="project-card"><i class="fas fa-trophy" style="font-size:2rem; color:#00f3ff;"></i><h3>Brain-Tech Hackathon</h3><p>National level participant - Design & Define.</p></div>
-            </div>
-        </section>
-        
-        <section id="certificates" data-aos="fade-up">
-            <h2 class="section-title">✨ Certificates & Achievements</h2>
-            <div class="glass-card"><div class="cert-grid" id="certGrid"></div></div>
-        </section>
-        
-        <section id="education" data-aos="fade-up">
-            <h2 class="section-title">Education Timeline</h2>
-            <div class="glass-card">
-                <div class="timeline">
-                    <div class="timeline-item"><h3>🎓 BCA - V.P. & R.P.T.P. Science College</h3><p>2024-2027 | 3rd Year (5th Sem)</p></div>
-                    <div class="timeline-item"><h3>📚 12th - Anand High School</h3><p>2021-2023</p></div>
-                    <div class="timeline-item"><h3>📖 10th - Anand High School</h3><p>2020-2021</p></div>
-                </div>
-                <div style="margin-top:1rem"><strong>🏅 Achievements:</strong> Innovation Club Secretary, National Hackathon, 10+ Workshops, C Programming Certificate</div>
-            </div>
-        </section>
-        
-        <section id="contact" data-aos="fade-up">
-            <h2 class="section-title">Let's Connect</h2>
-            <div class="glass-card">
-                <div class="contact-wrapper">
-                    <div class="contact-info">
-                        <p><i class="fas fa-phone-alt"></i> <a href="tel:+916357008640">+91 63570 08640</a></p>
-                        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/916357008640">WhatsApp Me</a></p>
-                        <p><i class="fas fa-envelope"></i> <a href="mailto:ap1835192@gmail.com">ap1835192@gmail.com</a></p>
-                        <p><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/a._p._369_/">@a._p._369_</a></p>
-                    </div>
-                    <div class="contact-form">
-                        <form id="contactForm">
-                            <input type="text" placeholder="Your Name" id="cname" required>
-                            <input type="email" placeholder="Your Email" id="cemail" required>
-                            <textarea rows="3" placeholder="Your Message" id="cmsg" required></textarea>
-                            <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> Send Message</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <footer>
-            <p>© 2026 Ajay Prajapati</p>
-        </footer>
-    </div>
-    
-    <!-- Certificate Modal -->
-    <div id="certModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <div style="display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom:10px;">
-                <img src="profile.jpg" alt="Ajay" style="width:45px; height:45px; border-radius:50%; border:2px solid #ff00ff;">
-                <h3 style="font-size:1.3rem;">Ajay Prajapati</h3>
-            </div>
-            <img id="modalCertImage" class="modal-image" src="">
-            <p id="modalCertTitle" style="margin-top:0.5rem;"></p>
-        </div>
-    </div>
+        <p>Curiosity is where every meaningful project begins. I learn by building, speaking, organizing, and collaborating with people who think boldly.</p>
+      </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 800, once: true });
-        
-        // Hamburger menu
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-        
-        // Typed effect
-        const roles = ["BCA Student 🎓", "Innovation Secretary ⚡", "Web Developer 💻", "Public Speaker 🎤", "Leader 🚀"];
-        let idx=0, ch=0, del=false, typedEl=document.getElementById("typed");
-        function typeLoop(){
-            let full=roles[idx];
-            if(del){
-                typedEl.innerHTML = `<span class="highlight">${full.substring(0,ch-1)}</span>`;
-                ch--;
-                if(ch===0){ del=false; idx=(idx+1)%roles.length; setTimeout(typeLoop,500); return; }
-            } else {
-                typedEl.innerHTML = `<span class="highlight">${full.substring(0,ch+1)}</span>`;
-                ch++;
-                if(ch===full.length){ del=true; setTimeout(typeLoop,2000); return; }
-            }
-            setTimeout(typeLoop, del?50:120);
-        }
-        typeLoop();
-        
-        // Skill bars
-        function fillSkillBars() {
-            document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-                if(!bar.style.width || bar.style.width === '0%') {
-                    let width = bar.getAttribute('data-width');
-                    if(width) bar.style.width = width + '%';
-                }
-            });
-        }
-        window.addEventListener('load', fillSkillBars);
-        window.addEventListener('scroll', fillSkillBars);
-        setTimeout(fillSkillBars, 500);
-        
-        // Counters
-        function animateCounter(el, target){
-            let start=0, step=target/40, timer=setInterval(()=>{ 
-                start+=step; 
-                if(start>=target){ el.innerText=target; clearInterval(timer); } 
-                else el.innerText=Math.floor(start); 
-            },25);
-        }
-        const obs = new IntersectionObserver((entries)=>{
-            entries.forEach(e=>{ if(e.isIntersecting){
-                animateCounter(document.getElementById('expCounter'),2);
-                animateCounter(document.getElementById('certCounter'),10);
-                animateCounter(document.getElementById('eventCounter'),15);
-                animateCounter(document.getElementById('workCounter'),12);
-                obs.disconnect();
-            } });
-        });
-        obs.observe(document.querySelector('.stats-grid'));
-        
-        // Certificates
-        const certs = [
-            { title: "Budding Innovators Meetup 2026", img: "cert9.jpg" },
-            { title: "AI, Coding & Entrepreneurship Workshop", img: "cert3.jpg" },
-            { title: "C Programming Certificate", img: "cert6.jpg" },
-            { title: "Inter-Collegiate Youth Festival (Organizer)", img: "cert7.jpg" },
-            { title: "Website Development Challenge 2025", img: "cert4.jpg" },
-            { title: "Entrepreneurship Fundamentals 2026", img: "cert5.jpg" },
-            { title: "Brain-Tech Hackathon 2025", img: "cert2.jpg" },
-            { title: "Science Exhibition Jigyasa Junction", img: "cert8.jpg" },
-            { title: "Secretary - Innovation Club", img: "cert1.jpg" }
-        ];
-        const grid = document.getElementById('certGrid');
-        certs.forEach(cert=>{
-            const card = document.createElement('div'); card.className='cert-card';
-            card.innerHTML = `<img src="${cert.img}" alt="cert" onerror="this.src='https://placehold.co/400x200?text=Certificate'"><h4>${cert.title}</h4>`;
-            card.onclick = ()=>{ 
-                document.getElementById('modalCertImage').src = cert.img; 
-                document.getElementById('modalCertTitle').innerText = cert.title; 
-                document.getElementById('certModal').style.display='flex'; 
-            };
-            grid.appendChild(card);
-        });
-        
-        // Modal close
-        document.querySelector('.close-modal').onclick = ()=> document.getElementById('certModal').style.display='none';
-        window.onclick = (e)=> { if(e.target == document.getElementById('certModal')) document.getElementById('certModal').style.display='none'; };
-        
-        // Theme Toggle
-        document.getElementById('themeToggle').onclick = ()=>{
-            document.body.classList.toggle('light-mode');
-            const icon = document.querySelector('#themeToggle i');
-            if(document.body.classList.contains('light-mode')) icon.className = 'fas fa-sun';
-            else icon.className = 'fas fa-moon';
-        };
-        
-        // Contact Form - WhatsApp Integration
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('cname').value.trim();
-            const email = document.getElementById('cemail').value.trim();
-            const message = document.getElementById('cmsg').value.trim();
-            if(!name || !email || !message) {
-                alert("Please fill all fields.");
-                return;
-            }
-            // Create WhatsApp message
-            const whatsappNumber = "916357008640"; // without + or spaces
-            let whatsappText = `Hello Ajay,%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Message:* ${encodeURIComponent(message)}%0A%0AThanks!`;
-            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
-            window.open(whatsappUrl, '_blank');
-            // Optionally reset form
-            this.reset();
-        });
-        
-        // Back to top
-        const topBtn = document.getElementById('backToTop');
-        window.addEventListener('scroll', ()=> topBtn.classList.toggle('visible', window.scrollY>300));
-        topBtn.onclick = ()=> window.scrollTo({top:0, behavior:'smooth'});
-        
-        // Smooth scroll
-        document.querySelectorAll('.nav-links a').forEach(link=>{
-            link.addEventListener('click', function(e){
-                e.preventDefault();
-                const sec = document.querySelector(this.getAttribute('href'));
-                if(sec) sec.scrollIntoView({behavior:'smooth'});
-            });
-        });
-        
-        // Custom cursor (desktop)
-        if(window.matchMedia('(pointer: fine)').matches) {
-            const cursor = document.querySelector('.custom-cursor');
-            const dot = document.querySelector('.cursor-dot');
-            document.addEventListener('mousemove',(e)=>{
-                cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-                dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-            });
-        }
-    </script>
+      <div class="about-hero-split reveal">
+        <div>
+          <p class="about-copy">I’m a <em>BCA student</em> with a deep interest in front-end development, digital experiences, leadership, and <em>innovation-led ideas.</em></p>
+          <p class="about-details">Currently pursuing my Bachelor of Computer Applications at V.P. &amp; R.P.T.P. Science College (CVM), Anand. Alongside academics, I serve as the Innovation Club Secretary, conduct student workshops on entrepreneurship and innovation, and actively build practical web and hardware concepts.</p>
+        </div>
+        <div class="cutout-portrait-wrap">
+          <div class="cutout-aura"></div>
+          <div class="cutout-portrait">
+            <img src="profile.jpg" alt="Ajay Prajapati frameless light-theme portrait">
+          </div>
+        </div>
+      </div>
+
+      <!-- Luxury Architectural Info Dossier -->
+      <div class="luxury-dossier reveal">
+        <div class="dossier-grid">
+          <div class="dossier-tile">
+            <span class="dossier-label">01 · BASED IN</span>
+            <strong class="dossier-value">Anand, Gujarat</strong>
+            <span class="dossier-sub">Vallabh Vidyanagar, India</span>
+          </div>
+          <div class="dossier-tile">
+            <span class="dossier-label">02 · EDUCATION</span>
+            <strong class="dossier-value">BCA · 3rd Year</strong>
+            <span class="dossier-sub">V.P. &amp; R.P.T.P. Science College</span>
+          </div>
+          <div class="dossier-tile">
+            <span class="dossier-label">03 · CAMPUS ROLE</span>
+            <strong class="dossier-value">Innovation Club Secretary</strong>
+            <span class="dossier-sub">Charutar Vidyamandal (2025–26)</span>
+          </div>
+          <div class="dossier-tile">
+            <span class="dossier-label">04 · LANGUAGES</span>
+            <strong class="dossier-value">Gujarati · Hindi · English</strong>
+            <span class="dossier-sub">Fluent Speaker &amp; Presenter</span>
+          </div>
+          <div class="dossier-tile">
+            <span class="dossier-label">05 · CURRENT FOCUS</span>
+            <strong class="dossier-value">Front-End &amp; Innovation</strong>
+            <span class="dossier-sub">Web Engineering &amp; Startups</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="focus-grid reveal">
+        <article class="focus-card">
+          <div class="focus-icon">⌘</div>
+          <h3>Digital Craft</h3>
+          <p>Turning clean layouts and bold ideas into responsive, user-friendly web experiences.</p>
+        </article>
+        <article class="focus-card">
+          <div class="focus-icon">✦</div>
+          <h3>Innovation Mindset</h3>
+          <p>Exploring practical concepts and teaching young minds how to solve everyday problems.</p>
+        </article>
+        <article class="focus-card">
+          <div class="focus-icon">↗</div>
+          <h3>Leadership</h3>
+          <p>Coordinating teams, leading campus initiatives, and delivering engaging sessions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / Skills & Toolkit Section -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">02 / WHAT I BRING</div>
+          <h2>Skills &amp;<br><span>toolkit.</span></h2>
+        </div>
+        <p>A growing toolkit shaped by hands-on coding practice, college hackathons, workshops, and a genuine curiosity for how technology works.</p>
+      </div>
+      <div class="skills-layout reveal">
+        <div>
+          <p class="about-copy">A mix of <em>technical curiosity</em> and people-first skills.</p>
+          <p class="skills-intro" style="margin-top:18px">I believe in learning a concept deeply, applying it in real builds, and refining it through feedback and collaboration.</p>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Web Development <span>01 / TECHNICAL</span></h3>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">C Programming</span>
+              <span class="tag">Responsive Design</span>
+              <span class="tag">UI Design</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Tools &amp; Environment <span>02 / WORKFLOW</span></h3>
+            <div class="tags">
+              <span class="tag">Visual Studio Code</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">AI-Assisted Workflows</span>
+              <span class="tag">Git / GitHub · Learning</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Professional &amp; Leadership Skills <span>03 / PEOPLE</span></h3>
+            <div class="tags">
+              <span class="tag">Leadership</span>
+              <span class="tag">Workshop Facilitation</span>
+              <span class="tag">Public Speaking</span>
+              <span class="tag">Team Management</span>
+              <span class="tag">Event Coordination</span>
+              <span class="tag">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Separate & Interactive Certificates Section -->
+  <section class="section" id="certificates">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">03 / VERIFIED CREDENTIALS</div>
+          <h2>Certificates &amp;<br><span>recognitions.</span></h2>
+        </div>
+        <p>Click to open my dedicated certificate gallery right here—featuring 13 verified awards, hackathons, leadership honors, and training programs.</p>
+      </div>
+
+      <!-- Launcher Bar to Open Dedicated Certificate View -->
+      <div class="cert-launcher-card reveal" id="certLauncher">
+        <div class="cert-launcher-meta">
+          <div class="cert-count-badge">
+            <strong>13</strong>
+            <span>VERIFIED</span>
+          </div>
+          <div class="cert-launcher-info">
+            <h3>Ajay's Complete Certificate Archive (2024 – 2026)</h3>
+            <p>Includes Innovation Club Secretary Appreciation, Brain-Tech National Hackathon 2nd Rank, KCG Govt. of Gujarat Training, SPSEC Entrepreneurship, C Programming &amp; more.</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="openCertsBtn">Open Certificates Showcase <span class="btn-arrow">↗</span></button>
+      </div>
+
+      <!-- Dedicated Expandable Certificates Gallery on Same Page -->
+      <div class="cert-showcase-panel open" id="certShowcasePanel">
+        <div class="cert-panel-header">
+          <div class="cert-panel-title">
+            <h3>Certificate Showcase Gallery</h3>
+            <p>Hover or click any framed certificate to highlight and inspect it in full size. Use the × button to collapse back.</p>
+          </div>
+          <button class="cert-close-btn" id="closeCertsPanelBtn" title="Close & return to section header" aria-label="Close certificates showcase">×</button>
+        </div>
+
+        <div class="certs-grid" id="certsGrid">
+          <!-- 1 -->
+          <article class="cert-item" data-cert-img="cert1.jpg" data-cert-title="Certificate of Appreciation — Innovation Club Secretary" data-cert-issuer="Charutar Vidyamandal · V.P. & R.P.T.P. Science College, Vallabh Vidyanagar" data-cert-date="27 February 2026" data-cert-desc="Awarded to Ajay Prajapati for serving as the Secretary of the Innovation Club during the academic year 2025–26 at Vitthalbhai Patel & Rajratna P. T. Patel Science College (Autonomous), Vallabh Vidyanagar.">
+            <div class="cert-frame frame-gold">
+              <div class="cert-frame-mat"><img src="cert1.jpg" alt="Certificate of Appreciation - Innovation Club Secretary"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">CHARUTAR VIDYAMANDAL · LEADERSHIP</span>
+              <h4>Secretary of Innovation Club (2025–26)</h4>
+              <p>Certificate of Appreciation awarded for leading student innovation initiatives at V.P. &amp; R.P.T.P. Science College.</p>
+              <div class="cert-date-row"><span>27 Feb 2026</span><span>OUR PRIDE ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="cert-item" data-cert-img="cert2.jpg" data-cert-title="Certificate of Eminence — 2nd Rank in Design & Define" data-cert-issuer="C.P. Patel & F.H. Shah Commerce College (Autonomous), Anand · Brain Tech 2025" data-cert-date="28 January 2025" data-cert-desc="Secured 2nd Rank in 'Design & Define' at the One-Day National Level Hackathon 'BRAIN TECH - 2025' (SSIP) organized by BCA, BBA-ITM, PGDCA, M.Sc. (Data Science) & ACRIL Department.">
+            <div class="cert-frame frame-gold">
+              <div class="cert-frame-mat"><img src="cert2.jpg" alt="Brain Tech 2025 2nd Rank Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">NATIONAL HACKATHON · 2ND RANK</span>
+              <h4>Certificate of Eminence — Brain Tech 2025</h4>
+              <p>Secured 2nd Rank in Design &amp; Define at the One-Day National Level Hackathon in Anand.</p>
+              <div class="cert-date-row"><span>28 Jan 2025</span><span>2ND RANK ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="cert-item" data-cert-img="cert3.jpg" data-cert-title="Practical Training Workshop on AI, Coding & Entrepreneurship" data-cert-issuer="V.P. & R.P.T.P. Science College, SPU-SSIP-Navadhara & SPSEC" data-cert-date="05 – 12 December 2025" data-cert-desc="Participated in an intensive 8-day Practical Training Workshop on AI, Coding & Entrepreneurship jointly organized by CVM's V.P. & R.P.T.P. Science College, SPU-SSIP-Navadhara, and Sardar Patel Startup & Entrepreneurship Council (SPSEC).">
+            <div class="cert-frame frame-cobalt">
+              <div class="cert-frame-mat"><img src="cert3.jpg" alt="AI, Coding & Entrepreneurship Workshop Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">SPU-SSIP-NAVADHARA &amp; SPSEC</span>
+              <h4>AI, Coding &amp; Entrepreneurship Workshop</h4>
+              <p>Hands-on practical training covering Artificial Intelligence, coding workflows, and startup fundamentals.</p>
+              <div class="cert-date-row"><span>05–12 Dec 2025</span><span>VERIFIED ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="cert-item" data-cert-img="cert4.jpg" data-cert-title="Website Development Challenge 2025" data-cert-issuer="G.H. Patel P.G. Dept. of Computer Science & Technology, Sardar Patel University" data-cert-date="30 July 2025" data-cert-desc="Actively participated in the Website Development Challenge 2025 held at G.H. Patel P.G. Department of Computer Science and Technology, Sardar Patel University, organized by NEP Cell – SPU, SPSEC, and SPU-SSIP-Navadhara.">
+            <div class="cert-frame frame-cobalt">
+              <div class="cert-frame-mat"><img src="cert4.jpg" alt="Website Development Challenge 2025 Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">SARDAR PATEL UNIVERSITY · WEB DEV</span>
+              <h4>Website Development Challenge 2025</h4>
+              <p>Competitive web design and front-end development challenge hosted at G.H. Patel Dept. of Computer Science.</p>
+              <div class="cert-date-row"><span>30 Jul 2025</span><span>VERIFIED ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="cert-item" data-cert-img="cert5.jpg" data-cert-title="Entrepreneurship Fundamentals-2026 (ID: SPSEC/EF2026/0004)" data-cert-issuer="Sardar Patel Startup & Entrepreneurship Council (SPSEC) & SPU-SSIP-Navadhara" data-cert-date="19 – 26 May 2026" data-cert-desc="Completed the Seven-Day Short-Term Certificate Course on 'Entrepreneurship Fundamentals-2026' at Sardar Patel University focusing on entrepreneurial mindset, startup ecosystem, Intellectual Property Rights (IPR), and AI tools.">
+            <div class="cert-frame frame-gold">
+              <div class="cert-frame-mat"><img src="cert5.jpg" alt="Entrepreneurship Fundamentals 2026 Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">SPSEC · ID: SPSEC/EF2026/0004</span>
+              <h4>Entrepreneurship Fundamentals-2026</h4>
+              <p>7-day short-term certificate course on startup ecosystem, business basics, IPR, and AI tools at SPU.</p>
+              <div class="cert-date-row"><span>19–26 May 2026</span><span>VERIFIED ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="cert-item" data-cert-img="cert6.jpg" data-cert-title="Certificate in C Programming — Grade B" data-cert-issuer="Prayosha Institute, Anand · Enrollment No: PIA484" data-cert-date="17 June 2024" data-cert-desc="Successfully completed and qualified in the Certificate in C Programming course (03/05/2024 to 17/06/2024) at Prayosha Institute, Anand, securing Grade B.">
+            <div class="cert-frame frame-emerald">
+              <div class="cert-frame-mat"><img src="cert6.jpg" alt="Certificate in C Programming"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">PRAYOSHA INSTITUTE · CORE CODING</span>
+              <h4>Certificate in C Programming (Grade B)</h4>
+              <p>Foundational programming certification covering C syntax, memory logic, and structured problem solving.</p>
+              <div class="cert-date-row"><span>17 Jun 2024</span><span>GRADE B ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="cert-item" data-cert-img="cert7.jpg" data-cert-title="Inter-Collegiate Youth Festival — Poster Making & Organizing Committee" data-cert-issuer="Sardar Patel University, Vallabh Vidyanagar" data-cert-date="2025 – 2026" data-cert-desc="Participated in the Poster Making event and served as a Member of the Organizing Committee at the Inter-Collegiate Youth Festival Competition organized by Sardar Patel University.">
+            <div class="cert-frame frame-emerald">
+              <div class="cert-frame-mat"><img src="cert7.jpg" alt="Sardar Patel University Youth Festival Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">SARDAR PATEL UNIVERSITY · CULTURAL</span>
+              <h4>Youth Festival — Poster Making &amp; Organizing</h4>
+              <p>Represented V.P. &amp; R.P.T.P. Science College in Poster Making and served on the Organizing Committee.</p>
+              <div class="cert-date-row"><span>2025–26</span><span>VERIFIED ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="cert-item" data-cert-img="cert8.jpg" data-cert-title="Jigyasa Junction 2.0 - 2026 — Intercollegiate Science Exhibition" data-cert-issuer="Science Club, V.P. & R.P.T.P. Science College (Autonomous)" data-cert-date="08 January 2026" data-cert-desc="Actively participated in the Intercollegiate Science Exhibition 'Jigyasa Junction 2.0 - 2026' (Fueling Curiosity, Creating Innovation) organized by the Science Club at V.P. & R.P.T.P. Science College.">
+            <div class="cert-frame frame-cobalt">
+              <div class="cert-frame-mat"><img src="cert8.jpg" alt="Jigyasa Junction 2.0 2026 Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">SCIENCE CLUB · EXHIBITION</span>
+              <h4>Jigyasa Junction 2.0 - 2026</h4>
+              <p>Intercollegiate Science Exhibition focused on fueling curiosity and practical scientific innovation.</p>
+              <div class="cert-date-row"><span>08 Jan 2026</span><span>VERIFIED ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="cert-item" data-cert-img="cert9.jpg" data-cert-title="Budding Innovators Meetup-2026 — State Level Competition" data-cert-issuer="V.P. & R.P.T.P. Science College, S.M. Patel College of Home Science & SPSEC" data-cert-date="06 February 2026" data-cert-desc="Actively participated in the State Level Intercollegiate Competition 'Budding Innovators Meetup-2026' jointly organized by V.P. & R.P.T.P. Science College, S.M. Patel College of Home Science, SPSEC, and SPU-SSIP-Navadhara.">
+            <div class="cert-frame frame-cobalt">
+              <div class="cert-frame-mat"><img src="cert9.jpg" alt="Budding Innovators Meetup 2026 Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">STATE LEVEL · INNOVATION</span>
+              <h4>Budding Innovators Meetup-2026</h4>
+              <p>State-level intercollegiate competition pitching innovative concepts alongside SPSEC and SSIP mentors.</p>
+              <div class="cert-date-row"><span>06 Feb 2026</span><span>VERIFIED ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="cert-item" data-cert-img="cert10.jpeg" data-cert-title="TECHNOVA 2026 — AI in Action: Next-Generation AI Tools" data-cert-issuer="Science Club, V.P. & R.P.T.P. Science College (Inter-University Level)" data-cert-date="16 September 2026" data-cert-desc="Certificate of Appreciation in recognition of active participation in TECHNOVA 2026 ('AI in Action: One-Day Hands-On Session on Next-Generation AI Tools'), an Inter-University Level event organized by Science Club.">
+            <div class="cert-frame frame-gold">
+              <div class="cert-frame-mat"><img src="cert10.jpeg" alt="TECHNOVA 2026 Certificate of Appreciation"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">INTER-UNIVERSITY · AI IN ACTION</span>
+              <h4>TECHNOVA 2026 — Next-Gen AI Tools</h4>
+              <p>Certificate of Appreciation for technical aptitude and active participation in hands-on AI session.</p>
+              <div class="cert-date-row"><span>16 Sep 2026</span><span>APPRECIATION ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="cert-item" data-cert-img="cert11.jpeg" data-cert-title="Celebration of World Entrepreneur Day - 2026" data-cert-issuer="Charutar Vidya Mandal's V.P. & R.P.T.P. Science College" data-cert-date="21 August 2026" data-cert-desc="Participated in 'Celebration of World Entrepreneur Day - 2026' jointly organized by Innovation Club, IIC, KCG, SPSEC, and SPU-SSIP-Navadhara at V.P. & R.P.T.P. Science College.">
+            <div class="cert-frame frame-emerald">
+              <div class="cert-frame-mat"><img src="cert11.jpeg" alt="World Entrepreneur Day 2026 Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">INNOVATION CLUB &amp; IIC · ENTREPRENEURSHIP</span>
+              <h4>World Entrepreneur Day - 2026</h4>
+              <p>Campus-wide entrepreneurship celebration and startup awareness program at V.P. &amp; R.P.T.P. Science College.</p>
+              <div class="cert-date-row"><span>21 Aug 2026</span><span>VERIFIED ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 12 (Rotated upright) -->
+          <article class="cert-item" data-cert-img="cert12.jpeg" data-cert-rotate="true" data-cert-title="Viksit Bharat Young Leaders Dialogue (VBYLD) 2027" data-cert-issuer="Ministry of Youth Affairs & Sports · Conducted on MYBharat" data-cert-date="08 September 2026" data-cert-desc="Certificate of Participation from the Ministry of Youth Affairs & Sports for successfully participating in the Online Quiz on Viksit Bharat Young Leaders Dialogue (VBYLD) 2027 conducted on MYBharat.">
+            <div class="cert-frame frame-cobalt">
+              <div class="cert-frame-mat"><img class="cert-img-rotate" src="cert12.jpeg" alt="Viksit Bharat Young Leaders Dialogue 2027 Certificate"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">MINISTRY OF YOUTH AFFAIRS · MYBHARAT</span>
+              <h4>Viksit Bharat Young Leaders Dialogue 2027</h4>
+              <p>National youth leadership quiz initiative by Ministry of Youth Affairs &amp; Sports on MYBharat.</p>
+              <div class="cert-date-row"><span>08 Sep 2026</span><span>NATIONAL ↗</span></div>
+            </div>
+          </article>
+
+          <!-- 13 -->
+          <article class="cert-item" data-cert-img="cert13.jpeg" data-cert-title="KCG Capacity Building Programme — Startup & Innovation Ecosystem" data-cert-issuer="Knowledge Consortium of Gujarat (KCG), Education Dept., Govt. of Gujarat" data-cert-date="21 July 2026" data-cert-desc="Certificate of Appreciation (No. KCG/Innovation Club/CBP/2026-27/476) for successfully participating in the One-Day Capacity Building Programme on 'Training Students and Mentors for Startup & Innovation Ecosystem' at KCG, Ahmedabad.">
+            <div class="cert-frame frame-gold">
+              <div class="cert-frame-mat"><img src="cert13.jpeg" alt="Knowledge Consortium of Gujarat Certificate of Appreciation"></div>
+              <span class="cert-zoom-chip">Inspect ↗</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer-tag">GOVT. OF GUJARAT · KCG AHMEDABAD</span>
+              <h4>Startup &amp; Innovation Capacity Building</h4>
+              <p>State-level training for student leaders &amp; mentors at Knowledge Consortium of Gujarat, Ahmedabad.</p>
+              <div class="cert-date-row"><span>21 Jul 2026</span><span>GOVT. AWARD ↗</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / DEDICATED WORKSHOP SECTION (Placed between Certificates & Projects — Distinct Midnight-Gold Theme + Full Banner BG + Auto-Restarting Video) -->
+  <section class="workshop-section" id="workshop">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">04 / LIVE SESSION &amp; MENTORSHIP</div>
+          <h2>My Innovation<br><span>Workshop.</span></h2>
+        </div>
+        <p>Stepping onto the stage at Anand High School to inspire over 150+ students to think like innovators, act like entrepreneurs, and turn ideas into action.</p>
+      </div>
+
+      <div class="workshop-stage-grid reveal">
+        <!-- Left: Workshop Details & Vertical Poster -->
+        <div class="workshop-info-card">
+          <div>
+            <div class="workshop-top-split">
+              <div class="workshop-poster-thumb" data-photo="vertical banner.png" data-caption="Official Workshop Poster — Think Like an Innovator, Act Like an Entrepreneur">
+                <img src="vertical banner.png" alt="Think Like an Innovator Act Like an Entrepreneur Poster">
+              </div>
+              <div>
+                <span class="workshop-badge-pill">KEYNOTE SPEAKER · 19 AUG 2026</span>
+                <h3>Think Like an Innovator, Act Like an Entrepreneur</h3>
+                <p>Conducted an interactive, high-energy session on <strong>Entrepreneurship Fundamentals</strong> at my alma mater in Anand, Gujarat. We explored how everyday curiosity sparks invention, why innovation can happen anywhere—at home, school, or farms—and how students can build problem-solving mindsets early.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="workshop-metrics">
+            <div class="w-metric">
+              <strong>150+</strong>
+              <span>Engaged Students</span>
+            </div>
+            <div class="w-metric">
+              <strong>Anand, GJ</strong>
+              <span>Live Campus Session</span>
+            </div>
+            <div class="w-metric">
+              <strong>100%</strong>
+              <span>Interactive Q&amp;A</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Auto-Restarting Vertical Workshop Video -->
+        <div class="workshop-video-card">
+          <div class="video-shell">
+            <div class="video-status-bar">
+              <span class="live-badge"><i></i> WORKSHOP REEL</span>
+              <button type="button" class="sound-toggle-btn" id="workshopSoundBtn">🔇 Unmute</button>
+            </div>
+            <video id="workshopVideo" src="Instagram_Reel_Compatible_1080x1920.mp4" playsinline muted loop preload="auto"></video>
+          </div>
+          <p class="video-caption-note"></p>
+        </div>
+      </div>
+
+      <!-- Workshop Photo Moments Gallery -->
+      <div class="workshop-gallery-wrap reveal">
+        <div class="workshop-gallery-head">
+          <h4>Captured Moments from the Session</h4>
+          <span>CLICK ANY PHOTO TO ENLARGE ↗</span>
+        </div>
+        <div class="workshop-photos-grid">
+          <div class="w-photo-card" data-photo="image1.jpg" data-caption="Opening Stage Setup — Think Like an Innovator, Act Like an Entrepreneur">
+            <img src="image1.jpg" alt="Workshop stage setup">
+            <div class="w-photo-overlay">Stage &amp; Keynote Setup</div>
+          </div>
+          <div class="w-photo-card" data-photo="image 12.jpg" data-caption="Interactive Poll — Asking students: Can YOU become an Innovator?">
+            <img src="image 12.jpg" alt="Can you become an innovator slide">
+            <div class="w-photo-overlay">Can You Become an Innovator?</div>
+          </div>
+          <div class="w-photo-card" data-photo="image3.jpg" data-caption="Explaining Invention & Creating Something New">
+            <img src="image3.jpg" alt="Explaining invention">
+            <div class="w-photo-overlay">Creating Something New</div>
+          </div>
+          <div class="w-photo-card" data-photo="image4.jpg" data-caption="Breaking down innovation principles with real examples">
+            <img src="image4.jpg" alt="Live presentation">
+            <div class="w-photo-overlay">Live Keynote Delivery</div>
+          </div>
+          <div class="w-photo-card" data-photo="image5.jpg" data-caption="Innovation Is Everywhere — Home, School, Farm & Beyond">
+            <img src="image5.jpg" alt="Innovation is everywhere">
+            <div class="w-photo-overlay">Innovation Is Everywhere</div>
+          </div>
+          <div class="w-photo-card" data-photo="image9.jpg" data-caption="Packed hall of attentive students listening to startup fundamentals">
+            <img src="image9.jpg" alt="Attentive student audience">
+            <div class="w-photo-overlay">Attentive Student Hall</div>
+          </div>
+          <div class="w-photo-card" data-photo="image11.jpg" data-caption="Full classroom engagement during the interactive session">
+            <img src="image11.jpg" alt="Full room view">
+            <div class="w-photo-overlay">Full Classroom Engagement</div>
+          </div>
+          <div class="w-photo-card" data-photo="image13.jpg" data-caption="Show of hands — Students eagerly sharing their ideas">
+            <img src="image13.jpg" alt="Students raising hands">
+            <div class="w-photo-overlay">Hands Raised for Ideas</div>
+          </div>
+          <div class="w-photo-card" data-photo="image15.jpg" data-caption="Wide perspective of the Entrepreneur Fundamentals workshop">
+            <img src="image15.jpg" alt="Wide view of workshop">
+            <div class="w-photo-overlay">Workshop Wide View</div>
+          </div>
+          <div class="w-photo-card" data-photo="image19.jpg" data-caption="With faculty mentor and co-organizer after concluding the workshop">
+            <img src="image19.jpg" alt="Ajay with faculty and co-organizer">
+            <div class="w-photo-overlay">With Faculty &amp; Team</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / Project Ideas Section (Hover/Click Highlight + Enlarged Detailed Showcase) -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">05 / SELECTED EXPLORATIONS</div>
+          <h2>Ideas in<br><span>the making.</span></h2>
+        </div>
+        <p>Click or hover over any project concept to highlight and inspect its full architecture, problem statement, and development roadmap.</p>
+      </div>
+
+      <div class="project-toolbar reveal" id="projectFilters">
+        <button class="filter-btn active" data-filter="all">All work</button>
+        <button class="filter-btn" data-filter="web">Web &amp; software</button>
+        <button class="filter-btn" data-filter="innovation">Innovation</button>
+        <button class="filter-btn" data-filter="leadership">Leadership</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card reveal" data-category="web" data-index="01"
+          data-title="Smart Campus Attendance System"
+          data-type="WEB / ACADEMIC ECOSYSTEM"
+          data-desc="A college-focused attendance ecosystem designed around dynamic faculty QR cards and instant student verification scans. Eliminates proxy attendance while creating a real-time lecture-wise dashboard for professors and administrators."
+          data-extra="Key Architecture: Dynamic session-bound QR generation, student device verification, automated lecture logs, and exportable monthly attendance analytics."
+          data-tags="HTML5|CSS3|JavaScript|QR Workflow|UI/UX Architecture">
+          <div class="project-top">
+            <span class="project-type">WEB / ACADEMIC CONCEPT</span>
+            <span class="project-symbol">▦</span>
+          </div>
+          <h3>Smart Campus Attendance System</h3>
+          <p>Reimagining lecture attendance with dynamic QR check-ins, anti-proxy validation, and a structured staff analytics dashboard.</p>
+          <div class="project-bottom">
+            <span class="status">IN DEVELOPMENT</span>
+            <button class="details-btn">Expand idea ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="innovation" data-index="02"
+          data-title="Energy Generating Blocks"
+          data-type="RENEWABLE ENERGY / HARDWARE PROTOTYPE"
+          data-desc="Modular kinetic floor tiles engineered to harvest clean electrical energy from everyday human footsteps in high-footfall areas such as college corridors, railway stations, and public plazas."
+          data-extra="Working Mechanism: Spring-assisted micro-displacement platform paired with electromagnetic induction coils and a bridge rectifier circuit to store clean power in capacitor/battery banks."
+          data-tags="Electromagnetic Induction|Mechanical Design|Clean Energy|Prototyping">
+          <div class="project-top">
+            <span class="project-type">RENEWABLE ENERGY / CONCEPT</span>
+            <span class="project-symbol">ϟ</span>
+          </div>
+          <h3>Energy Generating Blocks</h3>
+          <p>Harvesting mechanical kinetic energy from everyday footsteps in crowded campuses and public walkways into usable electricity.</p>
+          <div class="project-bottom">
+            <span class="status">PROTOTYPE EXPLORATION</span>
+            <button class="details-btn">Expand idea ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="innovation" data-index="03"
+          data-title="Road Repair Material Concept"
+          data-type="MATERIAL INNOVATION / CIVIL RESEARCH"
+          data-desc="An early-stage material innovation focused on a fast-setting, pourable pothole repair compound designed to bond with damp asphalt and harden rapidly under ambient temperatures without heavy road-roller machinery."
+          data-extra="Research Focus: Evaluating polymer-aggregate binding ratios, monsoon water resistance, load-bearing compressive strength, and rapid curing times for municipal maintenance."
+          data-tags="Material Research|Civic Problem Solving|Product Validation">
+          <div class="project-top">
+            <span class="project-type">MATERIAL INNOVATION / RESEARCH</span>
+            <span class="project-symbol">⬡</span>
+          </div>
+          <h3>Road Repair Material Concept</h3>
+          <p>Researching a rapid-curing, pourable compound for fixing monsoon potholes and weather-damaged roads efficiently.</p>
+          <div class="project-bottom">
+            <span class="status">EARLY RESEARCH</span>
+            <button class="details-btn">Expand idea ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="leadership" data-index="04"
+          data-title="Innovation & Campus Events"
+          data-type="LEADERSHIP / STUDENT ECOSYSTEM"
+          data-desc="Serving as Innovation Club Secretary at V.P. & R.P.T.P. Science College (2025–26), organizing hackathons, startup workshops, and peer-learning sessions that connect students with SSIP and SPSEC mentors."
+          data-extra="Impact Highlights: Coordinated campus innovation drives, represented college at KCG & SPU entrepreneurship forums, and delivered live workshops to 150+ young students."
+          data-tags="Club Leadership|Public Speaking|Event Coordination|Mentorship">
+          <div class="project-top">
+            <span class="project-type">LEADERSHIP / CAMPUS</span>
+            <span class="project-symbol">✦</span>
+          </div>
+          <h3>Innovation &amp; Campus Events</h3>
+          <p>Leading student innovation initiatives, coordinating campus events, and mentoring peers in entrepreneurship and design thinking.</p>
+          <div class="project-bottom">
+            <span class="status">ONGOING EXPERIENCE</span>
+            <button class="details-btn">Expand details ↗</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / Journey Section (Split Two-Sided Design) -->
+  <section class="section" id="journey">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">06 / THE JOURNEY SO FAR</div>
+          <h2>Learning by<br><span>doing.</span></h2>
+        </div>
+        <p>Academic foundations on one side, and real-world leadership, hackathons, and campus recognition on the other.</p>
+      </div>
+
+      <div class="journey-split">
+        <!-- Left Side: Education Timeline -->
+        <div class="journey-col-card reveal">
+          <div class="eyebrow" style="margin-bottom:26px">ACADEMIC PATH</div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">2024 — 2027 · CURRENT</div>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <p>V.P. &amp; R.P.T.P. Science College (CVM), Vallabh Vidyanagar, Anand</p>
+              <div class="sub">Currently in BCA 3rd Year · Final semester in progress</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2021 — 2023</div>
+              <h3>Higher Secondary Education (12th)</h3>
+              <p>Anand High School, Anand</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2020 — 2021</div>
+              <h3>Secondary Education (10th)</h3>
+              <p>Anand High School, Anand</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Complementary Involvement & Milestones -->
+        <div class="journey-col-card reveal">
+          <div class="eyebrow" style="margin-bottom:26px">LEADERSHIP &amp; MILESTONES</div>
+          <div class="achievement-list">
+            <div class="achievement">
+              <div class="achievement-icon">✦</div>
+              <div>
+                <strong>Innovation Club Secretary (2025–26)</strong>
+                <small>Charutar Vidyamandal · V.P. &amp; R.P.T.P. Science College</small>
+              </div>
+            </div>
+            <div class="achievement">
+              <div class="achievement-icon">★</div>
+              <div>
+                <strong>2nd Rank — Brain-Tech National Hackathon</strong>
+                <small>Certificate of Eminence in Design &amp; Define</small>
+              </div>
+            </div>
+            <div class="achievement">
+              <div class="achievement-icon">▶</div>
+              <div>
+                <strong>Keynote Workshop Speaker</strong>
+                <small>Conducted "Think Like an Innovator" session for 150+ students</small>
+              </div>
+            </div>
+            <div class="achievement">
+              <div class="achievement-icon">⌘</div>
+              <div>
+                <strong>KCG Govt. of Gujarat &amp; SPSEC Fellow</strong>
+                <small>Trained in Startup Ecosystem, AI Tools &amp; Web Challenges</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 / What's Next Momentum Card -->
+  <section class="section">
+    <div class="container">
+      <div class="now-card reveal">
+        <div class="eyebrow">07 / WHAT'S NEXT</div>
+        <h3>Curious today.<br>Better tomorrow.</h3>
+        <p>Right now, I'm strengthening my front-end engineering foundations, building practical web and hardware prototypes, and empowering fellow students through innovation workshops. The goal is simple: keep learning, keep shipping, and build solutions that matter.</p>
+        <div class="now-pills">
+          <span>FRONT-END DEVELOPMENT</span>
+          <span>REAL-WORLD PROJECTS</span>
+          <span>INNOVATION &amp; STARTUPS</span>
+          <span>WORKSHOP MENTORSHIP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 / Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">08 / HAVE AN IDEA?</div>
+          <h2 class="contact-title">Let's make<br>something <span>matter.</span></h2>
+          <p class="contact-copy">Have a project idea, workshop invitation, collaboration opportunity, or just want to connect? My inbox is always open.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:ap1835192@gmail.com"><span>Email</span><b>ap1835192@gmail.com ↗</b></a>
+            <a class="contact-link" href="https://wa.me/916357008640" target="_blank" rel="noopener"><span>WhatsApp</span><b>Let's talk ↗</b></a>
+            <a class="contact-link" href="https://www.instagram.com/a._p._369_/" target="_blank" rel="noopener"><span>Instagram</span><b>@a._p._369_ ↗</b></a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <label for="cname">Your name</label>
+          <input id="cname" name="name" type="text" placeholder="What should I call you?" required>
+          <label for="cemail">Your email</label>
+          <input id="cemail" name="email" type="email" placeholder="you@example.com" required>
+          <label for="cmsg">Your message</label>
+          <textarea id="cmsg" name="message" rows="5" placeholder="Tell me a little about it..." required></textarea>
+          <button class="btn btn-primary" type="submit">Send via WhatsApp <span class="btn-arrow">↗</span></button>
+          <p class="form-hint">This opens WhatsApp with your message ready to send. Nothing is stored on this website.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer (Preserved As Requested) -->
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> AJAY PRAJAPATI · BUILT WITH CURIOSITY.</span>
+    <div class="footer-links">
+      <a href="#home">BACK TO TOP ↑</a>
+      <a href="mailto:ap1835192@gmail.com">EMAIL</a>
+      <a href="https://www.instagram.com/a._p._369_/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+    </div>
+    <span>DESIGNED TO KEEP EVOLVING.</span>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<!-- Universal Enlarged Lightbox Modal (for Certificates, Projects, Workshop Photos & Profile) -->
+<div class="modal" id="universalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-media" id="modalMediaBox" style="display:none;">
+      <img id="modalImg" src="" alt="">
+    </div>
+    <span class="project-type" id="modalType"></span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div class="modal-detail-extra" id="modalExtra" style="display:none;"></div>
+    <div class="tags" id="modalTags"></div>
+  </div>
+</div>
+
+<script>
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+// Set current year
+$('#year').textContent = new Date().getFullYear();
+
+// Mobile Navigation Toggle
+const nav = $('#navLinks');
+$('#menuBtn').addEventListener('click', () => {
+  nav.classList.toggle('open');
+  $('#menuBtn').textContent = nav.classList.contains('open') ? '×' : '☰';
+});
+$$('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  $('#menuBtn').textContent = '☰';
+}));
+
+// Rotating Role Line in Hero
+const roles = [
+  'FRONT-END DEVELOPMENT',
+  'INNOVATION & ENTREPRENEURSHIP',
+  'WORKSHOP FACILITATION',
+  'LEADERSHIP & COLLABORATION'
+];
+let roleIndex = 0;
+setInterval(() => {
+  roleIndex = (roleIndex + 1) % roles.length;
+  const el = $('#typedRole');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = roles[roleIndex];
+    el.style.opacity = 1;
+  }, 240);
+}, 2700);
+
+// Scroll Reveal Observer
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+$$('.reveal').forEach(el => revealObserver.observe(el));
+
+// Universal Lightbox Modal Controller
+const modal = $('#universalModal');
+const modalMediaBox = $('#modalMediaBox');
+const modalImg = $('#modalImg');
+const modalExtra = $('#modalExtra');
+
+function openModal({ imgSrc = '', rotateImg = false, type = '', title = '', desc = '', extra = '', tags = [] }) {
+  if (imgSrc) {
+    modalMediaBox.style.display = 'flex';
+    modalImg.src = imgSrc;
+    modalImg.alt = title;
+    modalImg.classList.toggle('modal-rotate', Boolean(rotateImg));
+  } else {
+    modalMediaBox.style.display = 'none';
+    modalImg.src = '';
+  }
+  $('#modalType').textContent = type;
+  $('#modalTitle').textContent = title;
+  $('#modalDesc').textContent = desc;
+
+  if (extra) {
+    modalExtra.style.display = 'block';
+    modalExtra.textContent = extra;
+  } else {
+    modalExtra.style.display = 'none';
+  }
+
+  const tagsEl = $('#modalTags');
+  tagsEl.innerHTML = '';
+  tags.forEach(t => {
+    const span = document.createElement('span');
+    span.className = 'tag';
+    span.textContent = t;
+    tagsEl.appendChild(span);
+  });
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('#modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Interactive Profile Picture Pop-out & Click Enlargement
+const profileStage = $('#profileStage');
+profileStage.addEventListener('click', () => {
+  profileStage.classList.toggle('popped');
+  openModal({
+    imgSrc: 'profile.jpg',
+    type: 'PORTRAIT · AJAY PRAJAPATI',
+    title: 'Ajay Rameshbhai Prajapati',
+    desc: 'BCA 3rd Year Student at V.P. & R.P.T.P. Science College (CVM), Vallabh Vidyanagar, Anand, and Secretary of the Innovation Club (2025–26).',
+    tags: ['Front-End Developer', 'Innovation Club Secretary', 'Workshop Speaker']
+  });
+});
+
+// Separate / Interactive Certificates Showcase Toggle & Inspection
+const certPanel = $('#certShowcasePanel');
+const openCertsBtn = $('#openCertsBtn');
+const closeCertsPanelBtn = $('#closeCertsPanelBtn');
+
+function openCertificatesSection() {
+  certPanel.classList.add('open');
+  openCertsBtn.innerHTML = 'Showcase Opened Below <span class="btn-arrow">↓</span>';
+  certPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+openCertsBtn.addEventListener('click', openCertificatesSection);
+$('#navCertLink').addEventListener('click', () => {
+  certPanel.classList.add('open');
+});
+closeCertsPanelBtn.addEventListener('click', () => {
+  certPanel.classList.remove('open');
+  openCertsBtn.innerHTML = 'Open Certificates Showcase <span class="btn-arrow">↗</span>';
+  $('#certificates').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// Click any Certificate Frame to Enlarge in High-Detail Modal
+$$('.cert-item').forEach(item => {
+  item.addEventListener('click', () => {
+    openModal({
+      imgSrc: item.dataset.certImg,
+      rotateImg: item.dataset.certRotate === 'true',
+      type: item.dataset.certIssuer,
+      title: item.dataset.certTitle,
+      desc: item.dataset.certDesc,
+      extra: 'Issued Date / Credential: ' + item.dataset.certDate,
+      tags: ['Verified Credential', 'Ajay Prajapati']
+    });
+  });
+});
+
+// ==========================================================================
+// WORKSHOP VIDEO AUTO-START FROM 0:00 ON SECTION ENTRY & STOP/RESET ON EXIT
+// ==========================================================================
+const workshopSection = $('#workshop');
+const workshopVideo = $('#workshopVideo');
+const workshopSoundBtn = $('#workshopSoundBtn');
+
+function startWorkshopVideoFromBeginning() {
+  if (!workshopVideo) return;
+  try {
+    workshopVideo.pause();
+    workshopVideo.currentTime = 0;
+    const playPromise = workshopVideo.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        workshopVideo.muted = true;
+        workshopVideo.play().catch(() => {});
+      });
+    }
+  } catch (err) {}
+}
+
+function stopAndResetWorkshopVideo() {
+  if (!workshopVideo) return;
+  try {
+    workshopVideo.pause();
+    workshopVideo.currentTime = 0;
+  } catch (err) {}
+}
+
+const workshopObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // User entered/opened Workshop section -> always start fresh from 0:00
+      startWorkshopVideoFromBeginning();
+    } else {
+      // User left Workshop section -> pause and reset to 0:00
+      stopAndResetWorkshopVideo();
+    }
+  });
+}, { threshold: 0.25 });
+
+if (workshopSection) {
+  workshopObserver.observe(workshopSection);
+}
+
+// Also reset to 0:00 whenever user clicks any link pointing to #workshop
+$$('a[href="#workshop"]').forEach(link => {
+  link.addEventListener('click', () => {
+    setTimeout(startWorkshopVideoFromBeginning, 150);
+  });
+});
+
+// Toggle Mute/Unmute on Workshop Video
+workshopSoundBtn.addEventListener('click', () => {
+  workshopVideo.muted = !workshopVideo.muted;
+  workshopSoundBtn.textContent = workshopVideo.muted ? '🔇 Unmute' : '🔊 Sound On';
+});
+
+// Click any Workshop Photo or Poster to Enlarge
+$$('[data-photo]').forEach(card => {
+  card.addEventListener('click', () => {
+    openModal({
+      imgSrc: card.dataset.photo,
+      type: 'WORKSHOP ARCHIVE · 19 AUGUST 2026 · ANAND, GUJARAT',
+      title: 'Think Like an Innovator, Act Like an Entrepreneur',
+      desc: card.dataset.caption,
+      tags: ['Keynote Session', 'Innovation & Entrepreneurship', 'Anand High School']
+    });
+  });
+});
+
+// Project Category Filtering
+$$('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    $$('.project-card').forEach(card => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.style.display = show ? 'flex' : 'none';
+    });
+  });
+});
+
+// Click any Project Card to Open Enlarged Detailed View
+$$('.project-card').forEach(card => {
+  card.addEventListener('click', () => {
+    openModal({
+      type: card.dataset.type,
+      title: card.dataset.title,
+      desc: card.dataset.desc,
+      extra: card.dataset.extra,
+      tags: (card.dataset.tags || '').split('|').filter(Boolean)
+    });
+  });
+});
+
+// Contact Form Opens Prefilled WhatsApp Message
+$('#contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#cname').value.trim();
+  const email = $('#cemail').value.trim();
+  const message = $('#cmsg').value.trim();
+  if (!name || !email || !message) return;
+  const text = `Hello Ajay,%0A%0AName: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}%0A%0AMessage: ${encodeURIComponent(message)}`;
+  window.open(`https://wa.me/916357008640?text=${text}`, '_blank', 'noopener');
+});
+
+// Scroll Progress Bar, Back-to-Top Button & Active Nav Highlight
+const sections = $$('main section[id]');
+function onScroll() {
+  const scrollTop = window.scrollY;
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  $('#progress').style.width = (scrollable > 0 ? (scrollTop / scrollable) * 100 : 0) + '%';
+  $('#backTop').classList.toggle('show', scrollTop > 500);
+
+  let current = 'home';
+  sections.forEach(s => {
+    if (scrollTop >= s.offsetTop - 170) current = s.id;
+  });
+  $$('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+$('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+
+// Light / Dark appearance switch (keeps the selected mode on this device)
+(() => {
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  if (!toggle) return;
+  let saved = null;
+  try { saved = localStorage.getItem('ajay-portfolio-theme'); } catch (e) {}
+  const initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    const dark = theme === 'dark';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.innerHTML = `<span class="theme-icon" aria-hidden="true">${dark ? '☀' : '☾'}</span><span class="theme-label">${dark ? 'Light' : 'Dark'}</span>`;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0D1020' : '#F6F7FB');
+  }
+  applyTheme(initial);
+  toggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('ajay-portfolio-theme', next); } catch (e) {}
+  });
+})();
+
+</script>
 </body>
 </html>
